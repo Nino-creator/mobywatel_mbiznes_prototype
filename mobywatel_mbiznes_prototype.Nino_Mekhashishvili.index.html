@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mObywatel + mBiznes • Cyfrowa Rejestracja Firmy i KSeF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #e2e8f0 0%, #cbd5e1 100%);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* iPhone 15 Pro Frame (393x852px) */
+    .iphone-frame {
+      width: 393px;
+      height: 852px;
+      max-width: 100%;
+      background: #141416;
+      border-radius: 54px;
+      padding: 11px;
+      box-shadow:
+        0 35px 80px -15px rgba(15, 23, 42, 0.36),
+        0 0 0 2px #2f2f35,
+        inset 0 0 4px rgba(255, 255, 255, 0.22);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      background: #f5f6f8;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dynamic-island {
+      width: 120px;
+      height: 33px;
+      background: #050506;
+      border-radius: 20px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+
+    .dynamic-island-cam {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2563eb 0%, #0f172a 60%, #000 100%);
+      border: 1px solid #1e293b;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* High Z-Index Dropdown & Header */
+    #top-header-bar {
+      position: relative;
+      z-index: 9999 !important;
+    }
+
+    #documents-dropdown {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      z-index: 9999 !important;
+    }
+
+    #documents-container {
+      position: relative;
+      z-index: 1 !important;
+    }
+
+    /* Official Card Gradients */
+    .card-pojazdy {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%);
+    }
+    .card-prawo {
+      background: linear-gradient(135deg, #831843 0%, #9d174d 55%, #be185d 100%);
+    }
+    .card-kdr {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #4f46e5 100%);
+    }
+    .card-mdowod {
+      background: linear-gradient(135deg, #0052cc 0%, #0284c7 52%, #38bdf8 100%);
+    }
+    .card-mbiznes {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 48%, #1e293b 100%);
+      border: 1px solid rgba(234, 179, 8, 0.6);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.42);
+    }
+
+    .guilloche {
+      position: relative;
+      overflow: hidden;
+    }
+    .guilloche::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 88% 22%, rgba(255, 255, 255, 0.14) 0%, transparent 48%),
+        repeating-linear-gradient(
+          -28deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 9px
+        );
+      pointer-events: none;
+    }
+
+    .stack-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .stack-card:hover { transform: translateY(-3px); }
+    .stack-card:active { transform: scale(0.985); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.22s ease forwards; }
+  </style>
+</head>
+<body>
+
+  <div class="iphone-frame">
+    <div class="iphone-screen">
+
+      <!-- Dynamic Island -->
+      <div class="dynamic-island">
+        <div class="dynamic-island-cam"></div>
+      </div>
+
+      <!-- iOS Status Bar -->
+      <div class="h-12 px-7 pt-3 flex items-center justify-between text-[13px] font-semibold text-slate-900 shrink-0 z-[9999] relative select-none">
+        <span id="status-clock">17:42</span>
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-3.5 text-slate-900" viewBox="0 0 18 12" fill="currentColor">
+            <rect x="1" y="8" width="2.5" height="4" rx="0.8"/>
+            <rect x="5" y="6" width="2.5" height="6" rx="0.8"/>
+            <rect x="9" y="3.5" width="2.5" height="8.5" rx="0.8"/>
+            <rect x="13" y="1" width="2.5" height="11" rx="0.8"/>
+          </svg>
+          <svg class="w-4 h-3.5 text-slate-900" viewBox="0 0 16 12" fill="currentColor">
+            <path d="M8 9.6a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm-3.6-2.1a5.2 5.2 0 017.2 0l1.1-1.2a6.9 6.9 0 00-9.4 0l1.1 1.2zm-2.5-2.6a8.8 8.8 0 0112.2 0l1.1-1.2a10.5 10.5 0 00-14.4 0l1.1 1.2z"/>
+          </svg>
+          <div class="w-6 h-3 border border-slate-900/45 rounded-[4px] p-[1.5px] flex items-center">
+            <div class="w-4/5 h-full bg-slate-900 rounded-[2px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== FULLSCREEN DARK QR SCANNER ("Confirm your details") ==================== -->
+      <section id="view-confirm-details" class="hidden absolute inset-0 z-[10002] bg-[#0d1015] text-white flex flex-col justify-between px-5 pt-12 pb-6 animate-in">
+        <div class="flex items-center justify-between pt-2 shrink-0">
+          <button onclick="closeConfirmDetails()" aria-label="Close" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center text-[15px] font-semibold transition">✕</button>
+          <h2 class="text-[16px] font-bold tracking-tight text-white">Confirm your details</h2>
+          <div class="w-9"></div>
+        </div>
+
+        <!-- Scanner Mode -->
+        <div id="confirm-scanner-mode" class="flex-1 flex flex-col items-center justify-between py-4">
+          <div class="flex-1 flex flex-col items-center justify-center w-full">
+            <div onclick="simulateQrScanSuccess()" title="Dotknij, aby zasymulować skanowanie QR" class="relative w-[224px] h-[224px] rounded-full border-2 border-dashed border-white/60 flex items-center justify-center overflow-hidden bg-gradient-to-b from-white/[0.04] to-transparent cursor-pointer group">
+              <video id="qr-webcam-video" autoplay playsinline muted class="hidden w-full h-full object-cover scale-x-[-1]"></video>
+              <div id="qr-simulated-viewfinder" class="flex flex-col items-center justify-center text-center px-6">
+                <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                  <svg class="w-6 h-6 text-white/65" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <span class="text-[10.5px] text-white/55 font-medium group-hover:text-white/90 transition">Dotknij okrąg, aby symulować skan</span>
+              </div>
+              <div class="pointer-events-none absolute inset-2 rounded-full border border-white/10"></div>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center gap-2">
+              <div id="camera-status-pill" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-[11.5px] font-semibold text-white/90">
+                Uruchamianie kamery...
+              </div>
+              <button onclick="simulateQrScanSuccess()" class="text-[11.5px] font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2 transition">
+                Symuluj skan QR (Weryfikacja Białej Listy VAT / Urząd)
+              </button>
+            </div>
+
+            <p class="mt-4 px-3 text-center text-[11.5px] leading-relaxed text-white/65 max-w-[305px]">
+              Skieruj kamerę na znak mObywatel na ekranie telefonu, stronie internetowej lub w okienku urzędu, aby potwierdzić tożsamość lub dane firmy.
+            </p>
+          </div>
+
+          <button onclick="switchConfirmMode('sign')" class="w-full py-3.5 px-4 rounded-2xl bg-[#1c1f26] hover:bg-[#252932] border border-white/15 text-white text-[12.5px] font-semibold flex items-center justify-center gap-2.5 shadow-lg transition">
+            <svg class="w-4 h-4 text-white/85 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m0 8v2a2 2 0 01-2 2h-2M9 9h2v2H9V9zm4 0h2v2h-2V9zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+            </svg>
+            <span>I want to accept data: show my sign</span>
+          </button>
+        </div>
+
+        <!-- Show My Sign Mode -->
+        <div id="confirm-sign-mode" class="hidden flex-1 flex flex-col items-center justify-between py-3">
+          <div class="w-full space-y-3 text-center">
+            <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-xl text-[11px] font-bold">
+              <button id="sign-scope-personal" onclick="setSignScope('personal')" class="py-1.5 rounded-lg bg-white text-slate-950 transition">mDowód (Osoba)</button>
+              <button id="sign-scope-business" onclick="setSignScope('business')" class="py-1.5 rounded-lg text-white/75 hover:text-white transition">mBiznes (NIP / KRS)</button>
+            </div>
+
+            <div class="bg-white rounded-[26px] p-4 text-slate-900 shadow-2xl mx-auto max-w-[295px]">
+              <div class="flex items-center justify-between mb-2">
+                <span id="sign-card-badge" class="px-2 py-0.5 rounded bg-red-50 text-[#DC143C] text-[9.5px] font-extrabold">mObywatel • Certyfikat RP</span>
+                <span id="sign-countdown" class="text-[11px] font-mono font-bold text-slate-500">02:59</span>
+              </div>
+
+              <div class="relative w-44 h-44 mx-auto my-1 p-2.5 rounded-2xl border-2 border-slate-900 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-slate-900" fill="currentColor">
+                  <rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="5.5"/>
+                  <rect x="11" y="11" width="12" height="12"/>
+                  <rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="5.5"/>
+                  <rect x="77" y="11" width="12" height="12"/>
+                  <rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="5.5"/>
+                  <rect x="11" y="77" width="12" height="12"/>
+                  <rect x="38" y="6" width="8" height="8"/><rect x="52" y="6" width="10" height="8"/>
+                  <rect x="38" y="20" width="12" height="8"/><rect x="56" y="20" width="8" height="10"/>
+                  <rect x="6" y="38" width="10" height="8"/><rect x="22" y="38" width="8" height="12"/>
+                  <rect x="70" y="38" width="10" height="8"/><rect x="86" y="38" width="10" height="12"/>
+                  <rect x="6" y="54" width="14" height="8"/><rect x="74" y="54" width="20" height="8"/>
+                  <rect x="38" y="72" width="10" height="10"/><rect x="54" y="70" width="8" height="14"/>
+                  <rect x="70" y="72" width="12" height="10"/><rect x="86" y="76" width="10" height="18"/>
+                  <rect x="38" y="88" width="24" height="8"/>
+                </svg>
+                <div id="sign-qr-emblem" class="w-11 h-11 rounded-xl bg-white border-2 border-slate-100 shadow-md flex items-center justify-center p-1 absolute"></div>
+              </div>
+
+              <div id="sign-6digit-code" class="text-[22px] font-mono font-black tracking-[0.22em] text-slate-950 mt-1">842 195</div>
+              <div id="sign-credential-summary" class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600"></div>
+            </div>
+          </div>
+
+          <button onclick="switchConfirmMode('scanner')" class="w-full py-3.5 px-4 rounded-2xl bg-[#1c1f26] hover:bg-[#252932] border border-white/15 text-white text-[12.5px] font-semibold flex items-center justify-center gap-2 transition">
+            <span>← Powrót do skanera kamery</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TOP NAVIGATION BAR (Herb Polski + Documents ⌄ + QR + Bell) ==================== -->
+      <header id="top-header-bar" class="px-4 py-2 flex items-center justify-between shrink-0 bg-[#f5f6f8]">
+        <div class="flex items-center gap-2">
+          <!-- Official Polish Coat of Arms Badge -->
+          <div id="header-polish-emblem" class="w-8 h-8 rounded-[10px] bg-white flex items-center justify-center shadow-xs shrink-0 border border-slate-200/90 p-0.5"></div>
+
+          <!-- "Documents" Dropdown Button -->
+          <button
+            id="documents-toggle-btn"
+            onclick="toggleDocumentsDropdown()"
+            class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-300 shadow-2xs text-[15.5px] font-bold text-slate-900 hover:bg-slate-50 active:scale-[0.98] transition"
+          >
+            <span>Documents</span>
+            <svg id="documents-chevron" class="w-3.5 h-3.5 text-slate-700 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openQrModal()" title="Potwierdź kodem QR" class="w-8 h-8 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m0 8v2a2 2 0 01-2 2h-2M9 9h2v2H9V9zm4 0h2v2h-2V9zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+            </svg>
+          </button>
+          <button onclick="openNotificationsDrawer()" title="Powiadomienia Urzędu Skarbowego i KSeF" class="w-8 h-8 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition relative">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span id="top-bell-dot" class="w-2 h-2 rounded-full bg-[#DC143C] ring-2 ring-white absolute top-1 right-1.5"></span>
+          </button>
+        </div>
+
+        <!-- ==================== HIGH Z-INDEX DROPDOWN OVERLAY (Never covered by cards) ==================== -->
+        <div id="documents-dropdown" class="hidden fixed inset-x-0 top-[92px] bottom-0 px-3.5 pt-1 pb-4 flex flex-col justify-between" style="position: absolute; top: 48px; left: 0; right: 0; height: 740px; z-index: 9999;">
+          <div class="bg-white rounded-[24px] p-4 shadow-2xl border border-slate-200 space-y-4 animate-in">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-400 mb-2 px-1">Document layout</div>
+              <div id="layout-options-list" class="space-y-1"></div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-400 mb-2.5 px-1">Person in the show (Polska)</div>
+              <div id="persona-options-grid" class="grid grid-cols-4 gap-2"></div>
+            </div>
+          </div>
+
+          <div onclick="closeDocumentsDropdown()" class="text-center text-[11px] font-semibold text-slate-500 py-2 cursor-pointer">
+            Dotknij tutaj, aby zamknąć menu
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== VIEW 1: MAIN DOCUMENTS HOME ==================== -->
+      <main id="view-home" class="screen-view flex-1 flex flex-col justify-between px-4 pb-4 pt-1 overflow-hidden relative z-[1]">
+        <div id="documents-container" class="flex-1 overflow-y-auto no-scrollbar pt-1 pb-2 flex flex-col justify-start"></div>
+
+        <!-- Bottom Floating Alert Card & AI Assistant Input -->
+        <div class="space-y-2 shrink-0 pt-1 relative z-[5]">
+          <div id="bottom-alert-card" onclick="handleAlertBannerClick()" class="bg-white rounded-2xl px-3.5 py-2.5 shadow-sm border border-slate-200/80 flex items-center justify-between cursor-pointer hover:bg-slate-50 active:scale-[0.99] transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="alert-badge" class="w-7 h-7 rounded-full bg-[#DC143C] text-white text-[12px] font-extrabold flex items-center justify-center shrink-0">!</div>
+              <div class="min-w-0">
+                <div id="alert-title" class="text-[12.5px] font-bold text-slate-900 truncate">mBiznes • Załóż firmę w 5 min</div>
+                <div id="alert-subtitle" class="text-[11px] text-slate-500 truncate">Oszczędzasz ~550 zł u notariusza</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+
+          <!-- Quick AI Prompt Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-0.5">
+            <button onclick="handleAiCommand('Załóż Sp. z o.o.')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700 whitespace-nowrap hover:border-slate-400 transition">
+              + Załóż Sp. z o.o. (0 zł notariusz)
+            </button>
+            <button onclick="handleAiCommand('Faktury KSeF')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700 whitespace-nowrap hover:border-slate-400 transition">
+              Faktury KSeF
+            </button>
+            <button onclick="handleAiCommand('Opłać ZUS i VAT')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700 whitespace-nowrap hover:border-slate-400 transition">
+              Opłać ZUS i VAT
+            </button>
+            <button onclick="handleAiCommand('Wystaw fakturę KSeF')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700 whitespace-nowrap hover:border-slate-400 transition">
+              + Wystaw fakturę
+            </button>
+          </div>
+
+          <!-- AI Assistant Bar -->
+          <form onsubmit="event.preventDefault(); handleAiCommand(document.getElementById('ai-input').value);" class="bg-white rounded-full p-1.5 pl-4 shadow-sm border border-slate-200/90 flex items-center gap-2">
+            <input id="ai-input" type="text" placeholder="Co chcesz załatwić? (np. Załóż Sp. z o.o.)" class="flex-1 text-[12.5px] text-slate-800 placeholder-slate-400 bg-transparent outline-none" />
+            <button type="button" onclick="triggerVoicePrompt()" title="Polecenie głosowe" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+              </svg>
+            </button>
+            <button type="submit" class="w-8 h-8 rounded-full bg-[#DC143C] text-white flex items-center justify-center shadow-xs hover:bg-rose-700 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </main>
+
+      <!-- ==================== VIEW 2: PERSONAL DOCUMENT DETAIL VIEW ==================== -->
+      <section id="view-doc-detail" class="screen-view hidden flex-1 flex flex-col px-4 pb-5 pt-1 overflow-y-auto no-scrollbar bg-[#f5f6f8] relative z-[2]">
+        <div class="flex items-center justify-between py-2 shrink-0">
+          <button onclick="goHome()" class="inline-flex items-center gap-1 text-[#DC143C] text-[14px] font-semibold active:opacity-70">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>Wróć</span>
+          </button>
+          <span id="detail-header-title" class="text-[15px] font-bold text-slate-900">mDowód</span>
+          <div class="w-12"></div>
+        </div>
+
+        <div class="live-timestamp text-center text-[11px] text-slate-500 mb-2.5">Czas: 17:42:10 30.11.2026</div>
+        <div id="detail-card-preview" class="mb-3 shrink-0"></div>
+
+        <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200/80 shadow-2xs flex items-center gap-2.5 mb-3 shrink-0">
+          <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <span class="text-[13px] font-bold text-emerald-700">Dokument ważny</span>
+        </div>
+
+        <div id="detail-rows-container" class="bg-white rounded-2xl divide-y divide-slate-100 border border-slate-200/80 shadow-2xs px-4 mb-4"></div>
+
+        <div class="grid grid-cols-4 gap-2 text-center pt-1 mt-auto">
+          <button onclick="openQrModal()" class="flex flex-col items-center gap-1">
+            <div class="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#DC143C] shadow-2xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+            </div>
+            <span class="text-[10px] font-medium text-slate-600 leading-tight">Potwierdź<br/>dane</span>
+          </button>
+          <button onclick="togglePeselMask()" class="flex flex-col items-center gap-1">
+            <div class="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#DC143C] shadow-2xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </div>
+            <span class="text-[10px] font-medium text-slate-600 leading-tight">Pokaż/Ukryj<br/>PESEL</span>
+          </button>
+          <button onclick="openMbiznes()" class="flex flex-col items-center gap-1">
+            <div class="w-11 h-11 rounded-full bg-[#0f172a] border border-amber-400 flex items-center justify-center text-amber-400 shadow-2xs font-extrabold text-[12px]">mB</div>
+            <span class="text-[10px] font-medium text-slate-600 leading-tight">Moduł<br/>mBiznes</span>
+          </button>
+          <button onclick="showToast('✓ Twój numer PESEL jest chroniony')" class="flex flex-col items-center gap-1">
+            <div class="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#DC143C] shadow-2xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="text-[10px] font-medium text-slate-600 leading-tight">Zastrzeż<br/>PESEL</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: mBIZNES DIGITAL BUSINESS, KSeF & E-COMMERCE SUITE ==================== -->
+      <section id="view-mbiznes" class="screen-view hidden flex-1 flex flex-col px-4 pb-5 pt-1 overflow-y-auto no-scrollbar bg-[#f5f6f8] relative z-[2]">
+        <div class="flex items-center justify-between py-2 shrink-0">
+          <button onclick="goHome()" class="inline-flex items-center gap-1 text-[#DC143C] text-[14px] font-semibold active:opacity-70">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>Wróć</span>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <div id="mbiznes-nav-emblem" class="w-5 h-5 flex items-center justify-center"></div>
+            <span class="text-[15.5px] font-extrabold text-slate-900">mBiznes</span>
+            <span class="px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-amber-400 text-slate-950">eBusiness</span>
+          </div>
+          <button onclick="openRegistrationWizard(1)" title="Zarejestruj nową firmę" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10.5px] font-bold hover:bg-slate-800 transition">+ Firma</button>
+        </div>
+
+        <div class="live-timestamp text-center text-[11px] text-slate-500 mb-2">Czas: 17:42:10 30.11.2026</div>
+        <div id="mbiznes-dynamic-body" class="space-y-3 pb-3"></div>
+      </section>
+
+      <!-- ==================== UNIVERSAL MODAL SHEET ==================== -->
+      <div id="modal-backdrop" class="hidden absolute inset-0 z-[10001] bg-slate-950/55 backdrop-blur-xs flex items-end justify-center p-3">
+        <div id="modal-card" class="w-full bg-white rounded-[28px] shadow-2xl border border-slate-200 overflow-hidden animate-in max-h-[89%] flex flex-col"></div>
+      </div>
+
+      <!-- ==================== TOAST NOTIFICATION ==================== -->
+      <div id="toast-banner" class="hidden absolute top-14 left-4 right-4 z-[10003] bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/10 text-[12px] font-semibold flex items-center gap-2 animate-in">
+        <span class="text-emerald-400 font-bold">●</span>
+        <span id="toast-text" class="truncate">Gotowe</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ==================== GLOBAL APPLICATION STATE ====================
+    const state = {
+      activeLayout: 'stos',
+      activePersonaId: 'marta',
+      dropdownOpen: false,
+      carouselIndex: 0,
+      activeDocDetail: 'mdowod',
+      peselMasked: false,
+      mbiznesTab: 'overview',
+      invoiceFilter: 'incoming',
+      ecommerceCartQty: 1,
+      wizard: {
+        step: 1,
+        legalForm: 'SPZOO',
+        companyName: 'KOWALSKA DIGITAL',
+        pkd: '62.01.Z — Działalność związana z oprogramowaniem',
+        taxForm: 'CIT 9% (Mały podatnik)',
+        vatActive: true,
+        paymentMethod: 'BLIK',
+        blikCode: '814920'
+      }
+    };
+
+    function getPersona() {
+      return PERSONAS[state.activePersonaId];
+    }
+
+    // ==================== POLISH PERSONAS (Authentic Polish Names, Cities & Central European Portraits) ====================
+    const PERSONAS = {
+      marta: {
+        id: 'marta',
+        firstName: 'Marta',
+        lastName: 'Kowalska',
+        city: 'Warszawa',
+        pesel: '95041807248',
+        dob: '18.04.1995',
+        idSeries: 'DDK 519204',
+        idExpiry: '20.09.2033',
+        address: 'ul. Nowy Świat 41/12, 00-042 Warszawa',
+        avatarBg: '#e2e8f0',
+        photoUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=320&q=85',
+        hasCompany: false, // NO COMPANY YET -> Can register JDG or Sp. z o.o. saving ~550 PLN notary fee
+        suggestedCompanyName: 'KOWALSKA DIGITAL',
+        company: null,
+        vehicle: {
+          model: 'TOYOTA YARIS HYBRID',
+          fullModel: 'Toyota Yaris 1.5 Hybrid, 2022',
+          plate: 'WI 8412L',
+          color: 'biały perłowy',
+          oc: 'PZU, do 19.10.2026',
+          ocShort: '19.10.2026',
+          tech: 'do 14.05.2027',
+          techShort: '14.05.2027',
+          mileage: '41 300 km'
+        },
+        driving: {
+          cats: 'AM, B1, B',
+          issued: '11.07.2014',
+          expiry: '11.07.2029',
+          number: '02418/14/1465',
+          authority: 'Prezydent m.st. Warszawy'
+        },
+        kdrNumber: '14650110084910234',
+        incomingInvoices: [],
+        outgoingInvoices: [],
+        taxes: []
+      },
+
+      jan: {
+        id: 'jan',
+        firstName: 'Jan',
+        lastName: 'Nowak',
+        city: 'Kraków',
+        pesel: '87091411835',
+        dob: '14.09.1987',
+        idSeries: 'CAY 832910',
+        idExpiry: '12.11.2032',
+        address: 'ul. Floriańska 18/6, 31-021 Kraków',
+        avatarBg: '#cbd5e1',
+        photoUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=320&q=85',
+        hasCompany: true, // ALREADY HAS ACTIVE JDG
+        suggestedCompanyName: 'NOWAK TECH IT',
+        company: {
+          name: 'NOWAK TECH IT',
+          legalType: 'JDG',
+          formLabel: 'Jednoosobowa działalność gospodarcza (CEIDG)',
+          nip: '676-248-91-04',
+          regon: '389104521',
+          krs: null,
+          pkd: '62.01.Z — Działalność związana z oprogramowaniem',
+          taxForm: 'Ryczałt 12% • VAT czynny (JPK_V7M)',
+          mikrorachunek: '44 1010 0071 2221 6762 4891 0400',
+          status: 'Aktywna (CEIDG)'
+        },
+        vehicle: {
+          model: 'ŠKODA SUPERB 2.0 TDI',
+          fullModel: 'Škoda Superb 2.0 TDI, 2022',
+          plate: 'KR 5190P',
+          color: 'srebrny metalik',
+          oc: 'Warta, do 15.09.2026',
+          ocShort: '15.09.2026',
+          tech: 'do 20.05.2027',
+          techShort: '20.05.2027',
+          mileage: '78 400 km'
+        },
+        driving: {
+          cats: 'AM, A, B1, B',
+          issued: '14.09.2006',
+          expiry: '14.09.2031',
+          number: '04412/06/1261',
+          authority: 'Prezydent Miasta Krakowa'
+        },
+        kdrNumber: '12610110044192008',
+        incomingInvoices: [
+          {
+            id: 'FV/2026/11/301',
+            ksefRef: '6762489104-20261130-11042A-2B',
+            vendor: 'OVHcloud Polska Sp. z o.o.',
+            vendorNip: '899-252-05-56',
+            desc: 'Serwery dedykowane i kopie zapasowe',
+            netto: '520,33 zł',
+            vat: '119,67 zł',
+            brutto: '640,00 zł',
+            due: '06.12.2026',
+            urgent: false,
+            paid: false
+          },
+          {
+            id: 'FV/2026/11/318',
+            ksefRef: '6762489104-20261128-99412C-8D',
+            vendor: 'Orange Polska S.A.',
+            vendorNip: '526-025-09-95',
+            desc: 'Światłowód Biznes Kraków 1 Gb/s',
+            netto: '130,00 zł',
+            vat: '29,90 zł',
+            brutto: '159,90 zł',
+            due: '04.12.2026',
+            urgent: true,
+            paid: false
+          },
+          {
+            id: 'FV/2026/11/355',
+            ksefRef: '6762489104-20261127-77310E-1A',
+            vendor: 'inFakt Księgowość Online',
+            vendorNip: '945-212-16-81',
+            desc: 'Obsługa księgowa JDG + KSeF',
+            netto: '219,51 zł',
+            vat: '50,49 zł',
+            brutto: '270,00 zł',
+            due: '02.12.2026',
+            urgent: true,
+            paid: false
+          }
+        ],
+        outgoingInvoices: [
+          {
+            number: 'FV/KSeF/11/2026/08',
+            client: 'Allegro.pl Sp. z o.o.',
+            clientNip: '525-267-47-98',
+            desc: 'Architektura mikroserwisów API',
+            brutto: '14 760,00 zł',
+            ksefUpo: '6762489104-20261129-88412F-9A',
+            status: 'Wysłana do KSeF ✓'
+          }
+        ],
+        taxes: [
+          {
+            id: 'ZUS',
+            title: 'ZUS — Składki społeczne + zdrowotna',
+            deadline: 'Do 20. dnia miesiąca',
+            lawRule: 'Przedsiębiorca JDG opłaca składki na indywidualny rachunek składkowy ZUS do 20. dnia kolejnego miesiąca.',
+            amount: '1 600,32 zł',
+            paid: false
+          },
+          {
+            id: 'PIT',
+            title: 'Zaliczka PIT (Ryczałt 12%)',
+            deadline: 'Do 20. dnia miesiąca',
+            lawRule: 'Wpłata na indywidualny Mikrorachunek Podatkowy w Urzędzie Skarbowym do 20. dnia miesiąca.',
+            amount: '1 440,00 zł',
+            paid: false
+          },
+          {
+            id: 'VAT',
+            title: 'Podatek VAT (JPK_V7M)',
+            deadline: 'Do 25. dnia miesiąca',
+            lawRule: 'Deklaracja i wpłata podatku VAT na Mikrorachunek do 25. dnia miesiąca. Powyżej 15 000 zł obowiązuje Split Payment (MPP).',
+            amount: '2 180,00 zł',
+            paid: false
+          }
+        ]
+      },
+
+      ewa: {
+        id: 'ewa',
+        firstName: 'Ewa',
+        lastName: 'Wiśniewska',
+        city: 'Lublin',
+        pesel: '91110409264',
+        dob: '04.11.1991',
+        idSeries: 'DBK 309812',
+        idExpiry: '03.04.2034',
+        address: 'ul. Krakowskie Przedmieście 28, 20-002 Lublin',
+        avatarBg: '#e2e8f0',
+        photoUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=320&q=85',
+        hasCompany: true, // ALREADY HAS ACTIVE SP. Z O.O. (KRS)
+        suggestedCompanyName: 'WISNIEWSKA BIOLAB SP. Z O.O.',
+        company: {
+          name: 'WISNIEWSKA BIOLAB SP. Z O.O.',
+          legalType: 'SPZOO',
+          formLabel: 'Spółka z ograniczoną odpowiedzialnością (KRS)',
+          nip: '712-344-89-10',
+          regon: '364920118',
+          krs: '0000948120',
+          pkd: '72.11.Z — Badania naukowe i biotechnologia',
+          taxForm: 'CIT 9% (Mały podatnik) • VAT czynny',
+          mikrorachunek: '79 1010 0071 2221 7123 4489 1000',
+          status: 'Aktywna (KRS)'
+        },
+        vehicle: {
+          model: 'VOLVO XC40 B4 MILD HYBRID',
+          fullModel: 'Volvo XC40 B4 Mild Hybrid, 2023',
+          plate: 'LU 3104P',
+          color: 'biały perłowy',
+          oc: 'Allianz, do 11.08.2026',
+          ocShort: '11.08.2026',
+          tech: 'do 18.08.2027',
+          techShort: '18.08.2027',
+          mileage: '31 450 km'
+        },
+        driving: {
+          cats: 'AM, B1, B',
+          issued: '10.02.2010',
+          expiry: '10.02.2030',
+          number: '08911/10/0663',
+          authority: 'Prezydent Miasta Lublin'
+        },
+        kdrNumber: '06630110077213002',
+        incomingInvoices: [
+          {
+            id: 'FV/2026/11/502',
+            ksefRef: '7123448910-20261130-55120A-4F',
+            vendor: 'Merck Life Science Sp. z o.o.',
+            vendorNip: '526-102-34-11',
+            desc: 'Odczynniki laboratoryjne i certyfikaty',
+            netto: '2 400,00 zł',
+            vat: '552,00 zł',
+            brutto: '2 952,00 zł',
+            due: '07.12.2026',
+            urgent: false,
+            paid: false
+          },
+          {
+            id: 'FV/2026/11/519',
+            ksefRef: '7123448910-20261129-44810B-9C',
+            vendor: 'Kancelaria Biegłych Rewidentów',
+            vendorNip: '712-290-14-88',
+            desc: 'Pełna księgowość Sp. z o.o. + sprawozdanie KRS',
+            netto: '1 300,00 zł',
+            vat: '299,00 zł',
+            brutto: '1 599,00 zł',
+            due: '03.12.2026',
+            urgent: true,
+            paid: false
+          }
+        ],
+        outgoingInvoices: [
+          {
+            number: 'FV/KSeF/11/2026/14',
+            client: 'Polpharma S.A.',
+            clientNip: '592-020-28-22',
+            desc: 'Analiza mikrobiologiczna partii B-402',
+            brutto: '18 450,00 zł',
+            ksefUpo: '7123448910-20261128-33109D-4E',
+            status: 'Wysłana do KSeF (MPP) ✓'
+          }
+        ],
+        taxes: [
+          {
+            id: 'ZUS',
+            title: 'ZUS Spółki (Pracownicy i Zarząd)',
+            deadline: 'Do 15. dnia miesiąca',
+            lawRule: 'Spółki kapitałowe (Sp. z o.o.) posiadające osobowość prawną opłacają składki ZUS do 15. dnia następnego miesiąca.',
+            amount: '3 420,50 zł',
+            paid: false
+          },
+          {
+            id: 'CIT',
+            title: 'Zaliczka na podatek CIT 9%',
+            deadline: 'Do 20. dnia miesiąca',
+            lawRule: 'Mały podatnik Sp. z o.o. opłaca CIT 9% do 20. dnia miesiąca na Mikrorachunek Podatkowy spółki.',
+            amount: '1 890,00 zł',
+            paid: false
+          },
+          {
+            id: 'VAT',
+            title: 'Podatek VAT (JPK_V7M + MPP)',
+            deadline: 'Do 25. dnia miesiąca',
+            lawRule: 'Rozliczenie VAT do 25. dnia miesiąca. Transakcje B2B powyżej 15 000 zł brutto wymagają mechanizmu Split Payment (MPP).',
+            amount: '3 110,00 zł',
+            paid: false
+          }
+        ]
+      },
+
+      kacper: {
+        id: 'kacper',
+        firstName: 'Kacper',
+        lastName: 'Zieliński',
+        city: 'Gdańsk',
+        pesel: '96071803152',
+        dob: '18.07.1996',
+        idSeries: 'EGD 612098',
+        idExpiry: '29.06.2033',
+        address: 'ul. Długa 54/2, 80-831 Gdańsk',
+        avatarBg: '#cbd5e1',
+        photoUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=320&q=85',
+        hasCompany: false, // NO COMPANY YET -> Can register JDG or Sp. z o.o.
+        suggestedCompanyName: 'BALTIC LOGISTICS GROUP',
+        company: null,
+        vehicle: {
+          model: 'VOLKSWAGEN PASSAT 2.0 TSI',
+          fullModel: 'Volkswagen Passat 2.0 TSI, 2022',
+          plate: 'GD 7742A',
+          color: 'granatowy',
+          oc: 'Ergo Hestia, do 04.12.2026',
+          ocShort: '04.12.2026',
+          tech: 'do 19.07.2027',
+          techShort: '19.07.2027',
+          mileage: '64 890 km'
+        },
+        driving: {
+          cats: 'AM, B1, B, BE',
+          issued: '03.09.2015',
+          expiry: '03.09.2030',
+          number: '03109/15/2261',
+          authority: 'Prezydent Miasta Gdańska'
+        },
+        kdrNumber: '22610110055901009',
+        incomingInvoices: [],
+        outgoingInvoices: [],
+        taxes: []
+      }
+    };
+
+    // ==================== 5 LAYOUT MODES ====================
+    const LAYOUTS = [
+      {
+        id: 'stos',
+        name: 'Stos',
+        desc: 'Jak dziś w mObywatelu i Apple Wallet',
+        icon: `
+          <div class="w-6 h-6 rounded-md overflow-hidden flex flex-col shadow-2xs shrink-0">
+            <div class="h-1.5 bg-[#0f172a]"></div>
+            <div class="h-1.5 bg-[#f59e0b]"></div>
+            <div class="h-1.5 bg-[#9d174d]"></div>
+            <div class="h-1.5 bg-[#0284c7]"></div>
+          </div>`
+      },
+      {
+        id: 'karuzela',
+        name: 'Karuzela',
+        desc: 'Duża karta przewijana w bok, akcje pod spodem',
+        icon: `
+          <div class="w-6 h-6 flex items-center justify-center gap-0.5 shrink-0">
+            <div class="w-1 h-3.5 rounded-xs bg-sky-200"></div>
+            <div class="w-3.5 h-4.5 rounded-sm bg-[#0284c7]"></div>
+            <div class="w-1 h-3.5 rounded-xs bg-sky-200"></div>
+          </div>`
+      },
+      {
+        id: 'pionowa',
+        name: 'Pionowa karuzela',
+        desc: 'Karta na środku, przewijanie w górę i w dół',
+        icon: `
+          <div class="w-6 h-6 flex flex-col items-center justify-center gap-0.5 shrink-0">
+            <div class="w-3.5 h-1 rounded-xs bg-indigo-200"></div>
+            <div class="w-4.5 h-3.5 rounded-sm bg-[#4f46e5]"></div>
+            <div class="w-3.5 h-1 rounded-xs bg-indigo-200"></div>
+          </div>`
+      },
+      {
+        id: 'lista',
+        name: 'Lista ze statusem',
+        desc: 'Zdjęcie, dane i alerty w jednym wierszu',
+        icon: `
+          <div class="w-6 h-6 flex flex-col justify-center gap-0.5 shrink-0">
+            <div class="h-1.5 rounded-xs bg-[#0f172a]"></div>
+            <div class="h-1.5 rounded-xs bg-[#0284c7]"></div>
+            <div class="h-1.5 rounded-xs bg-[#f59e0b]"></div>
+          </div>`
+      },
+      {
+        id: 'siatka',
+        name: 'Siatka 2×2',
+        desc: 'Wszystkie dokumenty naraz w kafelkach',
+        icon: `
+          <div class="w-6 h-6 grid grid-cols-2 gap-0.5 shrink-0">
+            <div class="rounded-xs bg-[#0f172a]"></div>
+            <div class="rounded-xs bg-[#0284c7]"></div>
+            <div class="rounded-xs bg-[#f59e0b]"></div>
+            <div class="rounded-xs bg-[#9d174d]"></div>
+          </div>`
+      }
+    ];
+
+    // ==================== OFFICIAL POLISH COAT OF ARMS (HERB POLSKI) ====================
+    function getPolishCoatOfArmsSvg(className = 'w-6 h-6', monochromeWhite = false) {
+      if (monochromeWhite) {
+        return `
+          <svg viewBox="0 0 200 230" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Herb Polski">
+            <path d="M84 31L80 15L91 22L100 11L109 22L120 15L116 31H84Z" fill="#ffffff"/>
+            <path d="M87 42C87 37 93 35 101 35C109 35 114 38 116 42C112 46 109 53 111 63H89C90 54 86 48 87 42Z" fill="#ffffff"/>
+            <path d="M89 62C74 47 47 36 24 41C32 51 45 57 60 59C42 60 27 65 19 74C32 80 48 80 64 77C44 83 30 92 24 103C39 105 56 100 70 92C54 103 43 116 40 129C56 127 72 118 83 105L89 92V62Z" fill="#ffffff"/>
+            <path d="M111 62C126 47 153 36 176 41C168 51 155 57 140 59C158 60 173 65 181 74C168 80 152 80 136 77C156 83 170 92 176 103C161 105 144 100 130 92C146 103 157 116 160 129C144 127 128 118 117 105L111 92V62Z" fill="#ffffff"/>
+            <path d="M83 61H117L113 132L100 148L87 132L83 61Z" fill="#ffffff"/>
+            <path d="M88 144C78 158 68 175 72 192C79 186 85 178 90 169C88 184 92 199 100 212C108 199 112 184 110 169C115 178 121 186 128 192C132 175 122 158 112 144H88Z" fill="#ffffff"/>
+            <path d="M85 130L62 158M62 158L49 156M62 158L59 174M62 158L74 172" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M115 130L138 158M138 158L151 156M138 158L141 174M138 158L126 172" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      const uid = 'herb_' + Math.random().toString(36).slice(2, 8);
+      return `
+        <svg viewBox="0 0 200 245" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Herb Rzeczypospolitej Polskiej">
+          <defs>
+            <clipPath id="${uid}_shield">
+              <path d="M14 6H186V165C186 205 156 226 118 228C107 228.5 102 234 100 242C98 234 93 228.5 82 228C44 226 14 205 14 165V6Z"/>
+            </clipPath>
+          </defs>
+          <path d="M14 6H186V165C186 205 156 226 118 228C107 228.5 102 234 100 242C98 234 93 228.5 82 228C44 226 14 205 14 165V6Z" fill="#DC143C"/>
+          <g clip-path="url(#${uid}_shield)">
+            <path d="M84 31L80 15L91 22L100 11L109 22L120 15L116 31H84Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="85" y="30" width="30" height="5" rx="1.5" fill="#FDE047" stroke="#CA8A04" stroke-width="1.2"/>
+            <circle cx="92" cy="32.5" r="1.2" fill="#CA8A04"/>
+            <circle cx="100" cy="32.5" r="1.4" fill="#CA8A04"/>
+            <circle cx="108" cy="32.5" r="1.2" fill="#CA8A04"/>
+            <path d="M87 42C87 37 93 35 101 35C109 35 114 38 116 42C112 46 109 53 111 63H89C90 54 86 48 87 42Z" fill="#FFFFFF"/>
+            <path d="M91 46C96 48 103 48 108 46M90 53C96 55 103 55 109 53" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M89 39C81 39 74 42 73 47C77 48 82 47 86 46C83 48 81 50 82 52C85 52 88 50 90 48V39Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M85 46C79 47 75 49 72 51" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="95" cy="41.5" r="1.8" fill="#64748B"/>
+            <circle cx="94.5" cy="41.2" r="0.8" fill="#0F172A"/>
+            <path d="M89 62C74 47 47 36 24 41C32 51 45 57 60 59C42 60 27 65 19 74C32 80 48 80 64 77C44 83 30 92 24 103C39 105 56 100 70 92C54 103 43 116 40 129C56 127 72 118 83 105L89 92V62Z" fill="#FFFFFF"/>
+            <path d="M36 53C50 56 64 60 76 66M30 72C46 74 62 76 76 80M35 96C50 94 64 90 77 86" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M47 68C58 65 71 68 82 76" stroke="#E2E8F0" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="47" cy="68" r="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <path d="M111 62C126 47 153 36 176 41C168 51 155 57 140 59C158 60 173 65 181 74C168 80 152 80 136 77C156 83 170 92 176 103C161 105 144 100 130 92C146 103 157 116 160 129C144 127 128 118 117 105L111 92V62Z" fill="#FFFFFF"/>
+            <path d="M164 53C150 56 136 60 124 66M170 72C154 74 138 76 124 80M165 96C150 94 136 90 123 86" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M153 68C142 65 129 68 118 76" stroke="#E2E8F0" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="153" cy="68" r="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <path d="M83 61H117L113 132L100 148L87 132L83 61Z" fill="#FFFFFF"/>
+            <path d="M89 75C94 79 106 79 111 75M88 88C94 92 106 92 112 88M89 101C95 105 105 105 111 101M91 114C96 118 104 118 109 114" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M88 144C78 158 68 175 72 192C79 186 85 178 90 169C88 184 92 199 100 212C108 199 112 184 110 169C115 178 121 186 128 192C132 175 122 158 112 144H88Z" fill="#FFFFFF"/>
+            <path d="M100 148V204M92 154C86 166 81 177 79 186M108 154C114 166 119 177 121 186" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M85 130L62 158L68 163L90 137Z" fill="#FFFFFF"/>
+            <path d="M63 158L49 156M63 160L51 167M65 162L59 174M68 162L74 172" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+            <path d="M115 130L138 158L132 163L110 137Z" fill="#FFFFFF"/>
+            <path d="M137 158L151 156M137 160L149 167M135 162L141 174M132 162L126 172" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // ==================== PORTRAIT PHOTO GENERATOR ====================
+    function getAvatarSvg(personaId, sizeClass = 'w-11 h-11', grayscale = false) {
+      const p = PERSONAS[personaId];
+      const filterClass = grayscale ? 'grayscale contrast-125' : '';
+      return `
+        <div class="${sizeClass} rounded-full overflow-hidden flex items-center justify-center shrink-0 border border-slate-200 bg-slate-200 relative" style="background:${p.avatarBg}">
+          <img
+            src="${p.photoUrl}"
+            alt="${p.firstName} ${p.lastName}"
+            class="w-full h-full object-cover object-top ${filterClass}"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none" class="w-full h-full items-center justify-center font-extrabold text-slate-700 text-[13px]">
+            ${p.firstName[0]}${p.lastName[0]}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== DROPDOWN MENU (Documents ⌄ / ⌃) ====================
+    function toggleDocumentsDropdown() {
+      state.dropdownOpen = !state.dropdownOpen;
+      const overlay = document.getElementById('documents-dropdown');
+      const chevron = document.getElementById('documents-chevron');
+
+      if (state.dropdownOpen) {
+        renderDropdownMenu();
+        overlay.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        closeDocumentsDropdown();
+      }
+    }
+
+    function closeDocumentsDropdown() {
+      state.dropdownOpen = false;
+      document.getElementById('documents-dropdown').classList.add('hidden');
+      document.getElementById('documents-chevron').style.transform = 'rotate(0deg)';
+    }
+
+    function renderDropdownMenu() {
+      const layoutList = document.getElementById('layout-options-list');
+      layoutList.innerHTML = LAYOUTS.map(l => {
+        const active = state.activeLayout === l.id;
+        return `
+          <button
+            onclick="selectLayout('${l.id}')"
+            class="w-full flex items-center justify-between px-2.5 py-2 rounded-2xl transition ${active ? 'bg-rose-50/90' : 'hover:bg-slate-50'}"
+          >
+            <div class="flex items-center gap-3 min-w-0 text-left">
+              ${l.icon}
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold text-slate-900 leading-tight">${l.name}</div>
+                <div class="text-[10.5px] text-slate-500 truncate">${l.desc}</div>
+              </div>
+            </div>
+            ${active ? `
+              <div class="w-5 h-5 rounded-full border-2 border-[#DC143C] text-[#DC143C] flex items-center justify-center shrink-0 ml-2">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const personaGrid = document.getElementById('persona-options-grid');
+      personaGrid.innerHTML = Object.values(PERSONAS).map(p => {
+        const active = state.activePersonaId === p.id;
+        return `
+          <button
+            onclick="selectPersona('${p.id}')"
+            class="flex flex-col items-center p-1.5 rounded-2xl transition ${active ? 'bg-rose-50/95 ring-1 ring-rose-200' : 'hover:bg-slate-50'}"
+          >
+            <div class="p-0.5 rounded-full ${active ? 'ring-2 ring-[#DC143C]' : ''}">
+              ${getAvatarSvg(p.id, 'w-11 h-11')}
+            </div>
+            <div class="text-[11px] font-bold text-slate-900 mt-1 leading-tight">${p.firstName}</div>
+            <div class="text-[9px] text-slate-500 leading-tight">${p.city}</div>
+            <div class="mt-0.5 text-[8px] font-bold px-1.5 py-0.2 rounded-full ${p.hasCompany ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${p.hasCompany ? (p.company.legalType === 'SPZOO' ? 'Sp. z o.o.' : 'JDG') : 'Brak firmy'}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLayout(layoutId) {
+      state.activeLayout = layoutId;
+      state.carouselIndex = 0;
+      renderDropdownMenu();
+      renderDocumentsHome();
+      setTimeout(closeDocumentsDropdown, 150);
+    }
+
+    function selectPersona(personaId) {
+      state.activePersonaId = personaId;
+      const p = getPersona();
+      state.wizard.companyName = p.suggestedCompanyName;
+      state.wizard.legalForm = 'SPZOO';
+      state.wizard.taxForm = 'CIT 9% (Mały podatnik)';
+      state.mbiznesTab = 'overview';
+
+      renderDropdownMenu();
+      renderDocumentsHome();
+      updateAlertBanner();
+      showToast(`Profil: ${p.firstName} ${p.lastName} (${p.hasCompany ? p.company.name : 'Brak firmy — 0 zł u notariusza'})`);
+      setTimeout(closeDocumentsDropdown, 150);
+    }
+
+    // ==================== CARDS DATA BUILDER ====================
+    function getAllDocumentCards() {
+      const p = getPersona();
+      const unpaidCount = p.incomingInvoices.filter(i => !i.paid).length;
+
+      return [
+        {
+          id: 'mbiznes',
+          title: 'mBiznes',
+          cssClass: 'card-mbiznes guilloche',
+          statusText: p.hasCompany ? `● ${p.company.status}` : '● Brak firmy (0 zł u notariusza)',
+          statusColor: p.hasCompany ? 'text-emerald-300' : 'text-amber-300',
+          subInfo: p.hasCompany
+            ? `${p.company.name} • NIP ${p.company.nip}`
+            : 'Załóż JDG (0 zł) lub Sp. z o.o. (375 zł) w 5 min →',
+          badgeRight: p.hasCompany ? (unpaidCount > 0 ? `${unpaidCount} KSeF` : 'KSeF OK') : 'eBusiness',
+          onClick: () => openMbiznes()
+        },
+        {
+          id: 'pojazdy',
+          title: 'Moje pojazdy',
+          cssClass: 'card-pojazdy guilloche',
+          statusText: `OC do ${p.vehicle.ocShort}`,
+          statusColor: 'text-white/90',
+          subInfo: `${p.vehicle.plate} • ${p.vehicle.model}`,
+          badgeRight: 'CEP',
+          onClick: () => openDocDetail('pojazdy')
+        },
+        {
+          id: 'prawo',
+          title: 'mPrawo jazdy',
+          cssClass: 'card-prawo guilloche',
+          statusText: `Kat. ${p.driving.cats}`,
+          statusColor: 'text-white/90',
+          subInfo: `Ważne do ${p.driving.expiry}`,
+          badgeRight: 'PL',
+          onClick: () => openDocDetail('prawo')
+        },
+        {
+          id: 'kdr',
+          title: 'Karta Dużej Rodziny',
+          cssClass: 'card-kdr guilloche',
+          statusText: 'Karta ważna',
+          statusColor: 'text-white/90',
+          subInfo: `Nr ${p.kdrNumber.slice(0, 10)}...`,
+          badgeRight: 'KDR',
+          onClick: () => openDocDetail('kdr')
+        },
+        {
+          id: 'mdowod',
+          title: 'mDowód',
+          cssClass: 'card-mdowod guilloche',
+          statusText: 'Dokument ważny',
+          statusColor: 'text-white/95',
+          subInfo: `${p.firstName.toUpperCase()} ${p.lastName.toUpperCase()} • PESEL ${p.pesel}`,
+          badgeRight: 'RP',
+          onClick: () => openDocDetail('mdowod')
+        }
+      ];
+    }
+
+    // ==================== RENDER DOCUMENTS BY ACTIVE LAYOUT ====================
+    function renderDocumentsHome() {
+      const container = document.getElementById('documents-container');
+      const p = getPersona();
+      const cards = getAllDocumentCards();
+      const unpaidCount = p.incomingInvoices.filter(i => !i.paid).length;
+
+      // 1. STOS
+      if (state.activeLayout === 'stos') {
+        container.innerHTML = `
+          <div class="relative flex flex-col pt-0.5">
+            <!-- Card 1: mBiznes -->
+            <div onclick="openMbiznes()" class="stack-card card-mbiznes guilloche rounded-t-[22px] p-4 pb-8 text-white cursor-pointer relative z-[1]">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-white/95 flex items-center justify-center p-0.5 shadow-2xs">
+                    ${getPolishCoatOfArmsSvg('w-5 h-5')}
+                  </div>
+                  <span class="text-[15.5px] font-extrabold tracking-tight text-white">mBiznes</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-400 text-slate-950">eBusiness</span>
+                </div>
+                <span class="text-[10.5px] font-bold ${p.hasCompany ? 'text-emerald-300' : 'text-amber-300'}">
+                  ${p.hasCompany ? `● ${p.company.status}` : '● Oszczędzasz ~550 zł'}
+                </span>
+              </div>
+              <div class="mt-1.5">
+                <div class="text-[12px] font-bold text-white truncate">
+                  ${p.hasCompany ? p.company.name : 'Nie masz jeszcze zarejestrowanej firmy'}
+                </div>
+                <div class="text-[10.5px] text-amber-300/95 font-medium truncate">
+                  ${p.hasCompany
+                    ? `NIP: ${p.company.nip} • ${unpaidCount > 0 ? unpaidCount + ' faktury KSeF do zapłaty' : 'Wszystkie faktury opłacone'}`
+                    : 'Załóż Sp. z o.o. (375 zł, bez notariusza) lub JDG (0 zł) →'}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Moje pojazdy -->
+            <div onclick="openDocDetail('pojazdy')" class="stack-card card-pojazdy guilloche rounded-t-[22px] p-4 pb-8 text-white cursor-pointer -mt-5 relative z-[2] shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-[15.5px] font-bold">Moje pojazdy</span>
+                <div class="w-7 h-7 rounded-lg bg-white/20 backdrop-blur-xs flex items-center justify-center p-1">
+                  ${getPolishCoatOfArmsSvg('w-5 h-5', true)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: mPrawo jazdy -->
+            <div onclick="openDocDetail('prawo')" class="stack-card card-prawo guilloche rounded-t-[22px] p-4 pb-8 text-white cursor-pointer -mt-5 relative z-[3] shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-[15.5px] font-bold">mPrawo jazdy</span>
+                <div class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center text-[10px] font-bold">PL</div>
+              </div>
+            </div>
+
+            <!-- Card 4: Karta Dużej Rodziny -->
+            <div onclick="openDocDetail('kdr')" class="stack-card card-kdr guilloche rounded-t-[22px] p-4 pb-8 text-white cursor-pointer -mt-5 relative z-[4] shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-[15.5px] font-bold">Karta Dużej Rodziny</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-bold">KDR</span>
+              </div>
+            </div>
+
+            <!-- Card 5: mDowód -->
+            <div onclick="openDocDetail('mdowod')" class="stack-card card-mdowod guilloche rounded-[22px] p-4 text-white cursor-pointer -mt-5 relative z-[5] shadow-lg">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[16px] font-bold">mDowód</span>
+                <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-xs p-1 border border-slate-100">
+                  ${getPolishCoatOfArmsSvg('w-6 h-6')}
+                </div>
+              </div>
+              <div class="flex items-end gap-3.5">
+                <div class="w-[68px] h-[86px] rounded-xl overflow-hidden bg-slate-200 border border-white/60 shadow-xs shrink-0 flex items-center justify-center">
+                  ${getAvatarSvg(p.id, 'w-full h-full rounded-none border-0', true)}
+                </div>
+                <div class="pb-0.5">
+                  <div class="text-[15.5px] font-extrabold tracking-wide uppercase leading-tight">${p.firstName}</div>
+                  <div class="text-[12px] font-semibold text-white/85 uppercase mb-2">${p.lastName}</div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-semibold text-white">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    Pokaż dane
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. KARUZELA
+      if (state.activeLayout === 'karuzela') {
+        const card = cards[state.carouselIndex % cards.length];
+        container.innerHTML = `
+          <div class="flex-1 flex flex-col justify-center space-y-3 animate-in">
+            <div onclick="getAllDocumentCards()[${state.carouselIndex % cards.length}].onClick()" class="${card.cssClass} rounded-[26px] p-5 text-white min-h-[225px] flex flex-col justify-between shadow-lg cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-white flex items-center justify-center p-0.5">${getPolishCoatOfArmsSvg('w-5 h-5')}</div>
+                  <span class="text-[18px] font-extrabold">${card.title}</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[10.5px] font-bold">${card.badgeRight}</span>
+              </div>
+              <div>
+                <div class="text-[12px] font-bold ${card.statusColor} mb-1">${card.statusText}</div>
+                <div class="text-[14px] font-semibold text-white/95 leading-snug">${card.subInfo}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/15 text-[11px]">
+                <span>Dotknij kartę, aby otworzyć</span>
+                <span class="font-bold">Otwórz →</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-2">
+              <button onclick="cycleCarousel(-1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11.5px] font-bold text-slate-700 shadow-2xs">← Poprzednia</button>
+              <div class="flex items-center gap-1.5">
+                ${cards.map((_, i) => `<button onclick="state.carouselIndex=${i}; renderDocumentsHome();" class="h-2 rounded-full transition-all ${i === (state.carouselIndex % cards.length) ? 'w-5 bg-[#DC143C]' : 'w-2 bg-slate-300'}"></button>`).join('')}
+              </div>
+              <button onclick="cycleCarousel(1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11.5px] font-bold text-slate-700 shadow-2xs">Następna →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. PIONOWA KARUZELA
+      if (state.activeLayout === 'pionowa') {
+        const idx = state.carouselIndex % cards.length;
+        const prev = cards[(idx - 1 + cards.length) % cards.length];
+        const curr = cards[idx];
+        const next = cards[(idx + 1) % cards.length];
+        container.innerHTML = `
+          <div class="flex-1 flex flex-col justify-center gap-2 animate-in">
+            <div onclick="cycleCarousel(-1)" class="${prev.cssClass} rounded-2xl px-4 py-2.5 text-white opacity-65 scale-95 cursor-pointer flex items-center justify-between">
+              <span class="text-[13px] font-bold">${prev.title}</span>
+              <span class="text-[10px]">↑ Poprzedni</span>
+            </div>
+            <div onclick="getAllDocumentCards()[${idx}].onClick()" class="${curr.cssClass} rounded-[24px] p-5 text-white min-h-[185px] flex flex-col justify-between shadow-xl cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-white flex items-center justify-center p-0.5">${getPolishCoatOfArmsSvg('w-4 h-4')}</div>
+                  <span class="text-[17px] font-extrabold">${curr.title}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-bold">${curr.badgeRight}</span>
+              </div>
+              <div>
+                <div class="text-[11.5px] font-bold ${curr.statusColor}">${curr.statusText}</div>
+                <div class="text-[13.5px] font-semibold mt-0.5">${curr.subInfo}</div>
+              </div>
+              <div class="text-[11px] font-bold text-white/80">Kliknij, aby zarządzać →</div>
+            </div>
+            <div onclick="cycleCarousel(1)" class="${next.cssClass} rounded-2xl px-4 py-2.5 text-white opacity-65 scale-95 cursor-pointer flex items-center justify-between">
+              <span class="text-[13px] font-bold">${next.title}</span>
+              <span class="text-[10px]">↓ Następny</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 4. LISTA ZE STATUSEM
+      if (state.activeLayout === 'lista') {
+        container.innerHTML = `
+          <div class="space-y-2 animate-in">
+            ${cards.map((c, idx) => `
+              <div onclick="getAllDocumentCards()[${idx}].onClick()" class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between gap-2.5 cursor-pointer hover:bg-slate-50 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl ${c.cssClass} text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">${c.badgeRight}</div>
+                  <div class="min-w-0">
+                    <div class="text-[13.5px] font-bold text-slate-900 truncate">${c.title}</div>
+                    <div class="text-[11px] text-slate-500 truncate">${c.subInfo}</div>
+                  </div>
+                </div>
+                <span class="px-2 py-1 rounded-lg text-[10px] font-bold shrink-0 ${c.id === 'mbiznes' && !p.hasCompany ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">
+                  ${c.id === 'mbiznes' ? (p.hasCompany ? (unpaidCount > 0 ? unpaidCount + ' KSeF' : 'Aktywna') : 'Załóż firmę') : 'Ważny'}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // 5. SIATKA 2×2
+      if (state.activeLayout === 'siatka') {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 animate-in">
+            ${cards.map((c, idx) => `
+              <div onclick="getAllDocumentCards()[${idx}].onClick()" class="${c.cssClass} ${idx === 0 ? 'col-span-2' : ''} rounded-2xl p-3.5 text-white cursor-pointer shadow-sm flex flex-col justify-between min-h-[105px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[13.5px] font-extrabold leading-tight">${c.title}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/20 text-[9px] font-bold">${c.badgeRight}</span>
+                </div>
+                <div class="mt-2">
+                  <div class="text-[10px] font-bold ${c.statusColor}">${c.statusText}</div>
+                  <div class="text-[10.5px] text-white/90 truncate mt-0.5">${c.subInfo}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function cycleCarousel(delta) {
+      const len = getAllDocumentCards().length;
+      state.carouselIndex = (state.carouselIndex + delta + len) % len;
+      renderDocumentsHome();
+    }
+
+    // ==================== BOTTOM ALERT BANNER & NOTIFICATIONS ====================
+    function updateAlertBanner() {
+      const p = getPersona();
+      const badge = document.getElementById('alert-badge');
+      const title = document.getElementById('alert-title');
+      const sub = document.getElementById('alert-subtitle');
+      const bellDot = document.getElementById('top-bell-dot');
+
+      if (!p.hasCompany) {
+        badge.textContent = '+';
+        badge.className = 'w-7 h-7 rounded-full bg-amber-500 text-slate-950 text-[14px] font-black flex items-center justify-center shrink-0';
+        title.textContent = `Załóż Sp. z o.o. lub JDG w 5 min`;
+        sub.innerHTML = `<span class="text-emerald-700 font-bold">Oszczędzasz ~550 zł u notariusza</span> • Online`;
+        bellDot.classList.remove('hidden');
+      } else {
+        const unpaid = p.incomingInvoices.filter(i => !i.paid).length;
+        if (unpaid > 0) {
+          badge.textContent = unpaid;
+          badge.className = 'w-7 h-7 rounded-full bg-[#DC143C] text-white text-[12px] font-extrabold flex items-center justify-center shrink-0';
+          title.textContent = `Faktury KSeF (${unpaid} do zapłaty)`;
+          sub.innerHTML = `<span class="text-[#DC143C] font-semibold">Urząd Skarbowy + KSeF</span> • Opłać BLIK / MPP`;
+          bellDot.classList.remove('hidden');
+        } else {
+          badge.textContent = '✓';
+          badge.className = 'w-7 h-7 rounded-full bg-emerald-600 text-white text-[12px] font-extrabold flex items-center justify-center shrink-0';
+          title.textContent = 'Wszystkie faktury KSeF opłacone';
+          sub.innerHTML = `<span class="text-emerald-700 font-semibold">${p.company.name}</span> • Brak zaległości`;
+          bellDot.classList.add('hidden');
+        }
+      }
+    }
+
+    function handleAlertBannerClick() {
+      const p = getPersona();
+      if (!p.hasCompany) {
+        openRegistrationWizard(1);
+      } else {
+        state.mbiznesTab = 'invoices';
+        openMbiznes();
+      }
+    }
+
+    function openNotificationsDrawer() {
+      closeDocumentsDropdown();
+      const p = getPersona();
+      const unpaid = p.incomingInvoices.filter(i => !i.paid);
+
+      showModal(`
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-white border border-slate-200 flex items-center justify-center p-0.5">${getPolishCoatOfArmsSvg('w-5 h-5')}</div>
+            <h3 class="text-[15px] font-extrabold text-slate-900">Powiadomienia e-Urząd i KSeF</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-2.5 overflow-y-auto text-[11.5px]">
+          <div class="bg-red-50/70 border border-red-200/80 rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-[#DC143C]">Pismo z Urzędu Skarbowego</span>
+              <span class="text-[10px] font-semibold text-slate-500">Dziś, 14:10</span>
+            </div>
+            <p class="text-slate-700 text-[11px]">
+              ${p.hasCompany
+                ? `Aktywna integracja KSeF dla podmiotu <strong>${p.company.name}</strong> (NIP ${p.company.nip}). Masz ${unpaid.length} faktury oczekujące na płatność.`
+                : `Twój Profil Zaufany jest aktywny. Zarejestruj Sp. z o.o. online bez notariusza (oszczędność ~550 PLN) lub JDG za 0 PLN.`}
+            </p>
+          </div>
+          ${unpaid.map(inv => `
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">${inv.vendor}</div>
+                <div class="text-[10.5px] text-slate-500">KSeF • Termin: ${inv.due}</div>
+              </div>
+              <button onclick="closeModal(); state.mbiznesTab='invoices'; openMbiznes();" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-[10.5px] font-bold shrink-0">${inv.brutto} →</button>
+            </div>
+          `).join('')}
+          <button onclick="closeModal(); ${p.hasCompany ? "state.mbiznesTab='invoices'; openMbiznes();" : "openRegistrationWizard(1);"}" class="w-full py-3 rounded-xl bg-[#0f172a] text-amber-300 text-[12px] font-extrabold">
+            ${p.hasCompany ? 'Otwórz centrum faktur mBiznes →' : 'Rozpocznij rejestrację firmy (0 zł notariusz) →'}
+          </button>
+        </div>
+      `);
+    }
+
+    // ==================== VIEW NAVIGATION ====================
+    function hideAllViews() {
+      document.querySelectorAll('.screen-view').forEach(v => v.classList.add('hidden'));
+    }
+
+    function goHome() {
+      hideAllViews();
+      renderDocumentsHome();
+      updateAlertBanner();
+      document.getElementById('view-home').classList.remove('hidden');
+    }
+
+    // ==================== PERSONAL DOCUMENT DETAIL VIEW ====================
+    function openDocDetail(docType) {
+      state.activeDocDetail = docType;
+      hideAllViews();
+      const p = getPersona();
+      const titleEl = document.getElementById('detail-header-title');
+      const cardPreview = document.getElementById('detail-card-preview');
+      const rowsEl = document.getElementById('detail-rows-container');
+      const displayPesel = state.peselMasked ? p.pesel.slice(0, 4) + '*******' : p.pesel;
+
+      if (docType === 'mdowod') {
+        titleEl.textContent = 'mDowód';
+        cardPreview.innerHTML = `
+          <div class="card-mdowod guilloche rounded-2xl p-4 text-white shadow-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[15px] font-bold">mDowód</span>
+              <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center p-1 shadow-2xs">${getPolishCoatOfArmsSvg('w-6 h-6')}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              ${getAvatarSvg(p.id, 'w-14 h-16 rounded-xl', true)}
+              <div>
+                <div class="text-[15px] font-extrabold uppercase">${p.firstName} ${p.lastName}</div>
+                <div class="text-[11px] text-white/85">PESEL: <span class="font-mono font-bold">${displayPesel}</span></div>
+                <div class="text-[11px] text-white/85">Data ur.: ${p.dob}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        rowsEl.innerHTML = renderDetailRows([
+          ['Imię (imiona)', p.firstName.toUpperCase()],
+          ['Nazwisko', p.lastName.toUpperCase()],
+          ['Numer PESEL', displayPesel],
+          ['Seria i numer mDowodu', p.idSeries],
+          ['Termin ważności', p.idExpiry],
+          ['Adres zameldowania', p.address]
+        ]);
+      } else if (docType === 'pojazdy') {
+        titleEl.textContent = 'Moje pojazdy';
+        cardPreview.innerHTML = `
+          <div class="card-pojazdy guilloche rounded-2xl p-4 text-white shadow-md">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[13px] font-bold">Moje pojazdy</span>
+              <div class="w-6 h-6 rounded bg-white/20 flex items-center justify-center p-0.5">${getPolishCoatOfArmsSvg('w-4 h-4', true)}</div>
+            </div>
+            <div class="inline-block bg-white text-slate-900 font-mono font-extrabold text-[16px] px-3 py-0.5 rounded-md border-l-8 border-blue-700 mb-1.5">${p.vehicle.plate}</div>
+            <div class="text-[14px] font-extrabold">${p.vehicle.model}</div>
+            <div class="text-[11px] text-white/90 mt-1">OC do: ${p.vehicle.ocShort} • Badanie tech.: ${p.vehicle.techShort}</div>
+          </div>
+        `;
+        rowsEl.innerHTML = renderDetailRows([
+          ['Pojazd', p.vehicle.fullModel],
+          ['Nr rejestracyjny', p.vehicle.plate],
+          ['Kolor', p.vehicle.color],
+          ['Polisa OC', p.vehicle.oc],
+          ['Badanie techniczne', p.vehicle.tech],
+          ['Ostatni odczyt licznika', p.vehicle.mileage]
+        ]);
+      } else if (docType === 'prawo') {
+        titleEl.textContent = 'mPrawo jazdy';
+        cardPreview.innerHTML = `
+          <div class="card-prawo guilloche rounded-2xl p-4 text-white shadow-md">
+            <div class="text-[14px] font-bold">mPrawo jazdy</div>
+            <div class="text-[18px] font-extrabold mt-2">Kategorie: ${p.driving.cats}</div>
+            <div class="text-[11px] text-white/85 mt-1">Nr dokumentu: ${p.driving.number}</div>
+          </div>
+        `;
+        rowsEl.innerHTML = renderDetailRows([
+          ['Kategorie uprawnień', p.driving.cats],
+          ['Data wydania', p.driving.issued],
+          ['Data ważności', p.driving.expiry],
+          ['Numer dokumentu', p.driving.number],
+          ['Organ wydający', p.driving.authority]
+        ]);
+      } else if (docType === 'kdr') {
+        titleEl.textContent = 'Karta Dużej Rodziny';
+        cardPreview.innerHTML = `
+          <div class="card-kdr guilloche rounded-2xl p-4 text-white shadow-md">
+            <div class="text-[14px] font-bold">Karta Dużej Rodziny</div>
+            <div class="text-[15px] font-extrabold mt-2">${p.firstName} ${p.lastName}</div>
+            <div class="text-[11px] font-mono text-white/85 mt-1">Nr karty: ${p.kdrNumber}</div>
+          </div>
+        `;
+        rowsEl.innerHTML = renderDetailRows([
+          ['Posiadacz karty', `${p.firstName} ${p.lastName}`],
+          ['Numer karty', p.kdrNumber],
+          ['Status uprawnień', 'Aktywna — Zniżki ogólnopolskie']
+        ]);
+      }
+
+      document.getElementById('view-doc-detail').classList.remove('hidden');
+    }
+
+    function togglePeselMask() {
+      state.peselMasked = !state.peselMasked;
+      openDocDetail(state.activeDocDetail);
+      showToast(state.peselMasked ? 'Numer PESEL został zamaskowany' : 'Numer PESEL widoczny');
+    }
+
+    function renderDetailRows(pairs) {
+      return pairs.map(([label, val]) => `
+        <div class="py-2.5 flex items-center justify-between gap-3 text-[12px]">
+          <span class="text-slate-500 shrink-0">${label}</span>
+          <span class="font-bold text-slate-900 text-right">${val}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== mBIZNES FULL MODULE VIEW ====================
+    function openMbiznes() {
+      hideAllViews();
+      const navEmblem = document.getElementById('mbiznes-nav-emblem');
+      if (navEmblem) navEmblem.innerHTML = getPolishCoatOfArmsSvg('w-5 h-5');
+      renderMbiznesView();
+      document.getElementById('view-mbiznes').classList.remove('hidden');
+    }
+
+    function renderMbiznesView() {
+      const p = getPersona();
+      const body = document.getElementById('mbiznes-dynamic-body');
+
+      // CASE A: NO COMPANY YET -> Show JDG vs Sp. z o.o. with Notary Savings & Capital Info
+      if (!p.hasCompany) {
+        body.innerHTML = `
+          <div class="card-mbiznes guilloche rounded-2xl p-4 text-white space-y-2 animate-in">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold">
+                Oszczędzasz ~550 PLN • Bez wizyty u notariusza
+              </span>
+              <span class="text-[10.5px] text-slate-300">${p.firstName} ${p.lastName}</span>
+            </div>
+            <h2 class="text-[16.5px] font-extrabold leading-snug">Otwórz firmę w Polsce w 100% cyfrowo</h2>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Dane z Twojego <strong>mDowodu</strong> (PESEL, adres, Profil Zaufany) są już gotowe. Wybierz formę prawną i aktywuj <strong>KSeF</strong> bez wychodzenia z domu.
+            </p>
+          </div>
+
+          <!-- Option 1: JDG -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9.5px] font-extrabold">CEIDG • 5 MINUT</span>
+                <h3 class="text-[14px] font-extrabold text-slate-900 mt-1">Jednoosobowa Działalność (JDG)</h3>
+                <p class="text-[10.5px] text-slate-500 mt-0.5">0 PLN kapitału początkowego • Ulga na start ZUS (0 zł przez 6 mies.).</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[15px] font-black text-emerald-700">0,00 zł</div>
+                <div class="text-[9.5px] text-slate-400">Opłata państwowa</div>
+              </div>
+            </div>
+            <button onclick="startWizardWithForm('JDG')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-[12px] font-bold hover:bg-slate-800 transition">
+              Załóż JDG online (0,00 PLN) →
+            </button>
+          </div>
+
+          <!-- Option 2: Sp. z o.o. (with exact fee breakdown, notary savings & share capital clarification) -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-amber-400/80 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[9px] font-extrabold">KRS S24 • SP. Z O.O.</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">0 zł u notariusza</span>
+                </div>
+                <h3 class="text-[14px] font-extrabold text-slate-900 mt-1">Spółka z ograniczoną odpowiedzialnością</h3>
+                <p class="text-[10.5px] text-slate-500 mt-0.5">Brak odpowiedzialności majątkiem prywatnym • CIT 9%.</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[15px] font-black text-[#0f172a]">375,00 zł</div>
+                <div class="text-[9px] text-emerald-700 font-bold">zamiast ~950 zł</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-2.5 text-[10.5px] space-y-1 border border-slate-200/80">
+              <div class="font-bold text-slate-800">Koszty rejestracji online (oszczędzasz ~550 zł na notariuszu):</div>
+              <div class="flex justify-between text-slate-600"><span>• Opłata sądowa KRS (S24):</span><span class="font-mono font-bold text-slate-900">250,00 zł <span class="line-through text-slate-400 font-normal">500 zł</span></span></div>
+              <div class="flex justify-between text-slate-600"><span>• Ogłoszenie w Monitorze (MSiG):</span><span class="font-mono font-bold text-slate-900">100,00 zł</span></div>
+              <div class="flex justify-between text-slate-600"><span>• Podatek PCC (0,5% od 5 000 zł):</span><span class="font-mono font-bold text-slate-900">25,00 zł</span></div>
+              <div class="flex justify-between text-emerald-700 font-bold"><span>• Taksa notarialna (umowa w aplikacji):</span><span>0,00 zł</span></div>
+            </div>
+
+            <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-2 text-[10px] text-blue-950 leading-snug">
+              <strong>Kapitał zakładowy 5 000 zł:</strong> Nie musisz mieć go na koncie przed rejestracją — wpłacasz po otwarciu konta firmowego i możesz wydać na koszty firmy.
+            </div>
+
+            <button onclick="startWizardWithForm('SPZOO')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] text-amber-300 text-[12px] font-extrabold hover:brightness-110 transition">
+              Załóż Sp. z o.o. i opłać wpis (375,00 PLN) →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // CASE B: USER ALREADY HAS AN ACTIVE COMPANY
+      const c = p.company;
+      const isSpZoo = c.legalType === 'SPZOO';
+      const unpaidInvoices = p.incomingInvoices.filter(i => !i.paid);
+      const unpaidTaxes = p.taxes.filter(t => !t.paid);
+
+      body.innerHTML = `
+        <div class="card-mbiznes guilloche rounded-2xl p-4 text-white space-y-2.5 animate-in">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <div class="w-5 h-5 rounded bg-white flex items-center justify-center p-0.5">${getPolishCoatOfArmsSvg('w-4 h-4')}</div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${isSpZoo ? 'Odpis Aktualny KRS' : 'Certyfikat CEIDG'}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">● ${c.status}</span>
+          </div>
+          <div>
+            <div class="text-[16px] font-extrabold tracking-tight text-white">${c.name}</div>
+            <div class="text-[11px] text-slate-300">${c.formLabel}</div>
+          </div>
+          <div class="grid ${isSpZoo ? 'grid-cols-3' : 'grid-cols-2'} gap-2 pt-2 border-t border-white/15 text-[11px]">
+            <div>
+              <span class="text-[9.5px] text-slate-400 block">NIP</span>
+              <span class="font-mono font-bold text-amber-300">${c.nip}</span>
+            </div>
+            <div>
+              <span class="text-[9.5px] text-slate-400 block">REGON</span>
+              <span class="font-mono font-bold text-white">${c.regon}</span>
+            </div>
+            ${isSpZoo ? `
+              <div>
+                <span class="text-[9.5px] text-slate-400 block">KRS</span>
+                <span class="font-mono font-bold text-emerald-300">${c.krs}</span>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- 5-Tab Navigation Bar -->
+        <div class="grid grid-cols-5 gap-1 bg-slate-200/80 p-1 rounded-xl text-[9.5px] font-bold">
+          <button onclick="state.mbiznesTab='overview'; renderMbiznesView();" class="py-1.5 rounded-lg transition ${state.mbiznesTab==='overview' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">Pulpit</button>
+          <button onclick="state.mbiznesTab='invoices'; renderMbiznesView();" class="py-1.5 rounded-lg transition ${state.mbiznesTab==='invoices' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">KSeF (${unpaidInvoices.length})</button>
+          <button onclick="state.mbiznesTab='create'; renderMbiznesView();" class="py-1.5 rounded-lg transition ${state.mbiznesTab==='create' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">+ Wystaw</button>
+          <button onclick="state.mbiznesTab='taxes'; renderMbiznesView();" class="py-1.5 rounded-lg transition ${state.mbiznesTab==='taxes' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">Podatki</button>
+          <button onclick="state.mbiznesTab='ecommerce'; renderMbiznesView();" class="py-1.5 rounded-lg transition ${state.mbiznesTab==='ecommerce' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">Sklep</button>
+        </div>
+
+        ${renderMbiznesActiveTabContent(p, unpaidInvoices, unpaidTaxes)}
+      `;
+    }
+
+    function renderMbiznesActiveTabContent(p, unpaidInvoices, unpaidTaxes) {
+      const c = p.company;
+
+      if (state.mbiznesTab === 'overview') {
+        return `
+          <div class="grid grid-cols-2 gap-2.5 animate-in">
+            <div onclick="state.mbiznesTab='invoices'; renderMbiznesView();" class="bg-white rounded-2xl p-3 border border-slate-200 shadow-2xs cursor-pointer hover:border-slate-300">
+              <div class="text-[10.5px] font-semibold text-slate-500">Faktury KSeF do zapłaty</div>
+              <div class="text-[20px] font-black ${unpaidInvoices.length > 0 ? 'text-[#DC143C]' : 'text-emerald-600'} mt-0.5">${unpaidInvoices.length}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Opłać BLIK / MPP →</div>
+            </div>
+            <div onclick="state.mbiznesTab='taxes'; renderMbiznesView();" class="bg-white rounded-2xl p-3 border border-slate-200 shadow-2xs cursor-pointer hover:border-slate-300">
+              <div class="text-[10.5px] font-semibold text-slate-500">Zobowiązania ZUS / US</div>
+              <div class="text-[20px] font-black text-slate-900 mt-0.5">${unpaidTaxes.length}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Kalendarz prawa PL →</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2 text-[11px]">
+            <div class="font-bold text-slate-900">Dane rejestrowe i podatkowe</div>
+            <div class="flex justify-between"><span class="text-slate-500">Główne PKD:</span><span class="font-semibold text-slate-800 text-right">${c.pkd}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Opodatkowanie:</span><span class="font-semibold text-slate-800">${c.taxForm}</span></div>
+            <div class="pt-1 border-t border-slate-100">
+              <span class="text-slate-500 block text-[10px]">Indywidualny Mikrorachunek Podatkowy (US):</span>
+              <span class="font-mono font-bold text-[10.5px] text-slate-900">${c.mikrorachunek}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="state.mbiznesTab='create'; renderMbiznesView();" class="py-3 rounded-2xl bg-[#0f172a] text-amber-300 text-[11.5px] font-extrabold shadow-xs hover:brightness-110 transition">+ Wystaw fakturę KSeF</button>
+            <button onclick="state.mbiznesTab='ecommerce'; renderMbiznesView();" class="py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-[11.5px] font-extrabold shadow-2xs hover:bg-slate-50 transition">🛒 E-Commerce Checkout</button>
+          </div>
+        `;
+      }
+
+      if (state.mbiznesTab === 'invoices') {
+        return `
+          <div class="space-y-2.5 animate-in">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1.5 text-[11px] font-bold">
+                <button onclick="state.invoiceFilter='incoming'; renderMbiznesView();" class="px-2.5 py-1 rounded-lg ${state.invoiceFilter==='incoming' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'}">Otrzymane (${p.incomingInvoices.length})</button>
+                <button onclick="state.invoiceFilter='outgoing'; renderMbiznesView();" class="px-2.5 py-1 rounded-lg ${state.invoiceFilter==='outgoing' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'}">Wystawione (${p.outgoingInvoices.length})</button>
+              </div>
+              <button onclick="state.mbiznesTab='create'; renderMbiznesView();" class="text-[11px] font-bold text-[#DC143C]">+ Nowa KSeF</button>
+            </div>
+
+            ${state.invoiceFilter === 'incoming' ? `
+              ${p.incomingInvoices.map((inv, idx) => `
+                <div class="bg-white rounded-2xl p-3.5 border ${inv.paid ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'} shadow-2xs space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[12.5px] font-extrabold text-slate-900 truncate">${inv.vendor}</div>
+                      <div class="text-[10.5px] text-slate-500 truncate">${inv.desc}</div>
+                      <div class="text-[9px] font-mono text-slate-400 mt-0.5">KSeF: ${inv.ksefRef}</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-[13.5px] font-black text-slate-900">${inv.brutto}</div>
+                      ${inv.paid
+                        ? '<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-bold">Opłacona ✓</span>'
+                        : `<span class="inline-block px-1.5 py-0.5 rounded ${inv.urgent ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-[#DC143C]'} text-[9px] font-bold">Termin: ${inv.due}</span>`
+                      }
+                    </div>
+                  </div>
+                  <div class="flex justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-100">
+                    <span>Netto: <strong>${inv.netto}</strong> • VAT 23%: <strong>${inv.vat}</strong></span>
+                    <span>NIP: ${inv.vendorNip}</span>
+                  </div>
+                  ${inv.paid ? '' : `
+                    <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                      <button onclick="openInvoiceBlikModal(${idx})" class="py-2 rounded-xl bg-slate-950 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 hover:bg-slate-800 transition">
+                        <span class="px-1 bg-[#DC143C] text-white rounded text-[8.5px] font-black">blik</span>
+                        <span>Opłać BLIK</span>
+                      </button>
+                      <button onclick="payIncomingInvoice(${idx}, 'Split Payment (MPP)')" class="py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-[10.5px] font-bold hover:bg-blue-100 transition">Split Payment MPP</button>
+                    </div>
+                  `}
+                </div>
+              `).join('')}
+            ` : `
+              ${p.outgoingInvoices.map((out, oIdx) => `
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-extrabold text-slate-900">${out.number}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9.5px] font-bold">${out.status}</span>
+                  </div>
+                  <div class="text-[11.5px] font-bold text-slate-800">${out.client} (NIP: ${out.clientNip})</div>
+                  <div class="text-[10.5px] text-slate-500">${out.desc}</div>
+                  <div class="flex justify-between items-center pt-1.5 border-t border-slate-100 text-[11px]">
+                    <button onclick="openXmlPreviewModal(${oIdx})" class="text-[10px] font-bold text-blue-700 underline">Podgląd XML FA(2)</button>
+                    <span class="font-extrabold text-slate-900">${out.brutto}</span>
+                  </div>
+                </div>
+              `).join('')}
+            `}
+          </div>
+        `;
+      }
+
+      if (state.mbiznesTab === 'create') {
+        return `
+          <form onsubmit="event.preventDefault(); submitNewKsefInvoice();" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3 animate-in">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-extrabold text-slate-900">Wystaw e-Fakturę KSeF (FA-2)</span>
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[9.5px] font-bold">Schema XML</span>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-1">NIP Nabywcy (Baza GUS / Biała Lista VAT)</label>
+              <div class="flex gap-1.5">
+                <input id="new-inv-nip" type="text" value="525-267-47-98" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-[12px] font-mono font-bold text-slate-900 outline-none"/>
+                <button type="button" onclick="lookupGusClient()" class="px-3 py-2 rounded-xl bg-slate-100 text-[11px] font-bold text-slate-800 hover:bg-slate-200">Pobierz z GUS</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Nazwa nabywcy</label>
+              <input id="new-inv-client" type="text" value="Allegro.pl Sp. z o.o." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-[12px] font-semibold text-slate-900 outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Nazwa towaru lub usługi</label>
+              <input id="new-inv-desc" type="text" value="Wdrożenie systemu e-Commerce i integracja KSeF" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-[12px] text-slate-800 outline-none"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Kwota Netto (PLN)</label>
+                <input id="new-inv-netto" type="number" step="0.01" value="5000" oninput="recalcNewInvoiceBrutto()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-[12.5px] font-bold text-slate-900 outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Stawka VAT</label>
+                <select id="new-inv-vat" onchange="recalcNewInvoiceBrutto()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-[12px] font-bold text-slate-900 bg-white outline-none">
+                  <option value="0.23">23% (Podstawowa)</option>
+                  <option value="0.08">8% (Obniżona)</option>
+                  <option value="0">0% / zw.</option>
+                </select>
+              </div>
+            </div>
+            <div class="bg-slate-900 text-white rounded-xl p-3 flex items-center justify-between">
+              <span class="text-[11px] text-slate-300">Wartość Brutto do zapłaty:</span>
+              <span id="new-inv-brutto-preview" class="text-[15px] font-black text-amber-300">6 150,00 zł</span>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#DC143C] text-white text-[12.5px] font-extrabold shadow-sm hover:bg-rose-700 transition">
+              Wyślij do KSeF i wygeneruj UPO →
+            </button>
+          </form>
+        `;
+      }
+
+      if (state.mbiznesTab === 'taxes') {
+        return `
+          <div class="space-y-2.5 animate-in">
+            <div class="bg-[#0f172a] text-white rounded-2xl p-3.5 border border-amber-400/40 space-y-1 text-[11px]">
+              <div class="font-extrabold text-amber-300">🇵🇱 Harmonogram płatności wg prawa polskiego</div>
+              <p class="text-slate-300 text-[10.5px] leading-relaxed">
+                System automatycznie wylicza podatki i składki dla formy <strong>${c.legalType === 'SPZOO' ? 'Spółka z o.o.' : 'JDG'}</strong> na podstawie faktur z <strong>KSeF</strong>.
+              </p>
+            </div>
+            ${p.taxes.map((t, idx) => `
+              <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-900 text-[9.5px] font-bold">${t.deadline}</span>
+                    <div class="text-[12.5px] font-extrabold text-slate-900 mt-1">${t.title}</div>
+                  </div>
+                  <div class="text-[14px] font-black text-slate-900 shrink-0">${t.amount}</div>
+                </div>
+                <p class="text-[10.5px] text-slate-500 leading-snug">${t.lawRule}</p>
+                ${t.paid
+                  ? '<div class="text-[11px] font-bold text-emerald-700">✓ Opłacono na Mikrorachunek / ZUS (UPO pobrane)</div>'
+                  : `<button onclick="payStatutoryTax(${idx})" class="w-full py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 transition">Opłać teraz (${t.amount}) • BLIK / Mikrorachunek</button>`
+                }
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (state.mbiznesTab === 'ecommerce') {
+        const unitPrice = 499;
+        const totalBrutto = unitPrice * state.ecommerceCartQty;
+        return `
+          <div class="space-y-2.5 animate-in">
+            <div class="bg-[#0f172a] text-white rounded-2xl p-3.5 border border-amber-400/40 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[12px] font-extrabold text-amber-300">🛒 E-Commerce & Auto-KSeF Checkout</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">BLIK + FA(2)</span>
+              </div>
+              <p class="text-[10.5px] text-slate-300 leading-relaxed">
+                Klient płaci BLIK-iem w Twoim sklepie online, a <strong>mBiznes</strong> automatycznie wysyła e-fakturę XML do KSeF.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[12.5px] font-extrabold text-slate-900">Pakiet Konsultingowy B2B Pro</div>
+                  <div class="text-[10.5px] text-slate-500">Cena: 499,00 zł brutto (zawiera 23% VAT)</div>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-100 rounded-xl p-1">
+                  <button onclick="state.ecommerceCartQty=Math.max(1, state.ecommerceCartQty-1); renderMbiznesView();" class="w-6 h-6 rounded-lg bg-white font-bold text-slate-800">-</button>
+                  <span class="text-[12px] font-extrabold px-1">${state.ecommerceCartQty}</span>
+                  <button onclick="state.ecommerceCartQty+=1; renderMbiznesView();" class="w-6 h-6 rounded-lg bg-white font-bold text-slate-800">+</button>
+                </div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-[11px] space-y-1">
+                <div class="flex justify-between"><span class="text-slate-500">Nabywca (B2B):</span><span class="font-bold text-slate-800">InPost Paczkomaty Sp. z o.o.</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">NIP Nabywcy:</span><span class="font-mono font-bold text-slate-800">679-308-76-24</span></div>
+                <div class="flex justify-between pt-1 border-t border-slate-200 font-extrabold text-slate-900">
+                  <span>Suma zamówienia:</span>
+                  <span class="text-[#DC143C]">${totalBrutto.toLocaleString('pl-PL')},00 zł</span>
+                </div>
+              </div>
+              <button onclick="simulateEcommerceSale(${totalBrutto})" class="w-full py-3 rounded-xl bg-slate-950 text-white text-[12px] font-extrabold flex items-center justify-center gap-2 hover:bg-slate-800 transition">
+                <span class="px-1.5 py-0.5 bg-[#DC143C] text-white rounded text-[9px] font-black">blik</span>
+                <span>Symuluj zakup BLIK i wyślij fakturę do KSeF</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function simulateEcommerceSale(totalBrutto) {
+      const p = getPersona();
+      const cleanNip = p.company.nip.replace(/-/g, '');
+      const formatted = `${totalBrutto.toLocaleString('pl-PL')},00 zł`;
+      const upo = `${cleanNip}-20261130-${Math.floor(100000 + Math.random() * 899999)}-EC`;
+
+      p.outgoingInvoices.unshift({
+        number: `FV/ECOM/${p.outgoingInvoices.length + 21}`,
+        client: 'InPost Paczkomaty Sp. z o.o.',
+        clientNip: '679-308-76-24',
+        desc: `Zamówienie E-Commerce (${state.ecommerceCartQty} szt.) • Opłacono BLIK`,
+        brutto: formatted,
+        ksefUpo: upo,
+        status: 'Auto-KSeF (BLIK) ✓'
+      });
+
+      state.mbiznesTab = 'invoices';
+      state.invoiceFilter = 'outgoing';
+      renderMbiznesView();
+      showToast(`✓ Sprzedaż BLIK (${formatted}) zaksięgowana i wysłana do KSeF!`);
+    }
+
+    function openXmlPreviewModal(oIdx) {
+      const p = getPersona();
+      const inv = p.outgoingInvoices[oIdx];
+      showModal(`
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-[14px] font-extrabold text-slate-900">Struktura XML KSeF FA(2)</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-2.5 overflow-y-auto">
+          <pre class="bg-slate-950 text-emerald-300 p-3 rounded-2xl text-[9.5px] font-mono overflow-x-auto leading-relaxed">&lt;Faktura xmlns="http://crd.gov.pl/wzor/2023/06/29/12648/"&gt;
+  &lt;Naglowek&gt;
+    &lt;KodFormularza&gt;FA (2)&lt;/KodFormularza&gt;
+    &lt;NumerKSeF&gt;${inv.ksefUpo}&lt;/NumerKSeF&gt;
+  &lt;/Naglowek&gt;
+  &lt;Podmiot1&gt;
+    &lt;NIP&gt;${p.company.nip.replace(/-/g, '')}&lt;/NIP&gt;
+    &lt;Nazwa&gt;${p.company.name}&lt;/Nazwa&gt;
+  &lt;/Podmiot1&gt;
+  &lt;Podmiot2&gt;
+    &lt;NIP&gt;${inv.clientNip.replace(/-/g, '')}&lt;/NIP&gt;
+    &lt;Nazwa&gt;${inv.client}&lt;/Nazwa&gt;
+  &lt;/Podmiot2&gt;
+  &lt;Fa&gt;
+    &lt;P_2&gt;${inv.number}&lt;/P_2&gt;
+    &lt;P_15&gt;${inv.brutto}&lt;/P_15&gt;
+  &lt;/Fa&gt;
+&lt;/Faktura&gt;</pre>
+          <button onclick="closeModal(); showToast('✓ Pobrano oficjalne UPO i plik XML z KSeF');" class="w-full py-2.5 rounded-xl bg-[#0f172a] text-amber-300 text-[12px] font-bold">Pobierz UPO (Urzędowe Poświadczenie Odbioru)</button>
+        </div>
+      `);
+    }
+
+    // ==================== DIGITAL COMPANY REGISTRATION WIZARD ====================
+    function startWizardWithForm(form) {
+      state.wizard.legalForm = form;
+      state.wizard.taxForm = form === 'SPZOO' ? 'CIT 9% (Mały podatnik)' : 'Ryczałt 12%';
+      openRegistrationWizard(1);
+    }
+
+    function openRegistrationWizard(step = 1) {
+      state.wizard.step = step;
+      const p = getPersona();
+      const isSpZoo = state.wizard.legalForm === 'SPZOO';
+      const formattedName = isSpZoo
+        ? (state.wizard.companyName.toUpperCase().includes('SP. Z O.O.') ? state.wizard.companyName.toUpperCase() : `${state.wizard.companyName.toUpperCase()} SP. Z O.O.`)
+        : state.wizard.companyName.toUpperCase();
+
+      let content = '';
+
+      if (step === 1) {
+        content = `
+          <div class="space-y-3">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Krok 1 z 3 • Wybierz formę prawną firmy</div>
+
+            <!-- JDG Card -->
+            <div onclick="startWizardWithForm('JDG')" class="p-3.5 rounded-2xl border-2 cursor-pointer transition ${!isSpZoo ? 'border-[#0f172a] bg-slate-50' : 'border-slate-200 hover:border-slate-300'}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">CEIDG • 5 MINUT</span>
+                  <div class="text-[13.5px] font-extrabold text-slate-900 mt-1">Jednoosobowa Działalność (JDG)</div>
+                  <p class="text-[10.5px] text-slate-500 mt-0.5">0 PLN kapitału • KPiR lub Ryczałt • Ulga na start ZUS</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[14.5px] font-black text-emerald-700">0,00 PLN</div>
+                  <div class="text-[9.5px] text-slate-400">Bezpłatnie</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sp. z o.o. Card with Notary Savings & Balance Clarification -->
+            <div onclick="startWizardWithForm('SPZOO')" class="p-3.5 rounded-2xl border-2 cursor-pointer transition ${isSpZoo ? 'border-[#0f172a] bg-amber-50/35' : 'border-slate-200 hover:border-slate-300'}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[9px] font-extrabold">KRS S24 • SP. Z O.O.</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">Oszczędzasz ~550 PLN</span>
+                  </div>
+                  <div class="text-[13.5px] font-extrabold text-slate-900 mt-1">Spółka z ograniczoną odpowiedzialnością</div>
+                  <p class="text-[10.5px] text-slate-500 mt-0.5">Umowa w aplikacji — <strong>bez wizyty u notariusza (0 PLN)</strong></p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[14.5px] font-black text-[#0f172a]">375,00 PLN</div>
+                  <div class="text-[9px] text-emerald-700 font-bold">zamiast ~950 zł</div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1 text-[10.5px]">
+                <div class="flex justify-between text-slate-600"><span>1. Opłata sądowa za wpis do KRS:</span><span class="font-mono font-bold text-slate-900">250,00 PLN</span></div>
+                <div class="flex justify-between text-slate-600"><span>2. Ogłoszenie w Monitorze (MSiG):</span><span class="font-mono font-bold text-slate-900">100,00 PLN</span></div>
+                <div class="flex justify-between text-slate-600"><span>3. Podatek PCC (0,5% od 5 000 PLN):</span><span class="font-mono font-bold text-slate-900">25,00 PLN</span></div>
+                <div class="flex justify-between text-emerald-700 font-bold"><span>4. Notariusz (rejestracja online S24):</span><span>0,00 PLN (oszczędność ~550 zł)</span></div>
+                <div class="flex justify-between pt-1 border-t border-dashed border-slate-300 font-extrabold text-slate-900">
+                  <span>Razem do zapłaty online:</span>
+                  <span class="text-[#DC143C]">375,00 PLN</span>
+                </div>
+              </div>
+
+              <div class="mt-2 bg-blue-50/90 border border-blue-200 rounded-xl p-2 text-[9.5px] text-blue-950 leading-snug">
+                <strong>Czy muszę mieć 5 000 zł na koncie przed rejestracją?</strong> Nie — kapitał zakładowy 5 000 zł wpłacasz na konto spółki dopiero po uzyskaniu KRS i możesz go wydać na bieżące koszty firmy.
+              </div>
+            </div>
+
+            <button onclick="openRegistrationWizard(2)" class="w-full py-3 rounded-xl bg-[#0f172a] text-white text-[13px] font-bold hover:brightness-110 transition">
+              Dalej: Konfiguracja firmy (${isSpZoo ? 'Sp. z o.o.' : 'JDG'}) →
+            </button>
+          </div>
+        `;
+      } else if (step === 2) {
+        content = `
+          <div class="space-y-2.5">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Krok 2 z 3 • Dane pobrane z mDowodu</div>
+            <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 text-[10.5px] text-slate-700 flex justify-between">
+              <span>Założyciel: <strong>${p.firstName} ${p.lastName}</strong></span>
+              <span class="font-mono">PESEL: ${p.pesel}</span>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Nazwa firmy</label>
+              <input type="text" value="${state.wizard.companyName}" oninput="state.wizard.companyName=this.value" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-[12.5px] font-extrabold text-slate-900 outline-none focus:border-[#0f172a]"/>
+              ${isSpZoo ? `<div class="text-[10px] font-bold text-amber-800 mt-0.5">Pełna firma w KRS: ${formattedName}</div>` : ''}
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Główny kod PKD</label>
+              <select onchange="state.wizard.pkd=this.value" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-[11.5px] font-semibold text-slate-800 bg-white outline-none">
+                <option value="62.01.Z — Działalność związana z oprogramowaniem">62.01.Z — Oprogramowanie i usługi IT</option>
+                <option value="47.91.Z — Sprzedaż detaliczna przez Internet">47.91.Z — E-Commerce / Handel online</option>
+                <option value="70.22.Z — Doradztwo biznesowe i zarządzanie">70.22.Z — Doradztwo biznesowe</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Opodatkowanie</label>
+                <select onchange="state.wizard.taxForm=this.value" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-800 bg-white outline-none">
+                  ${isSpZoo ? `
+                    <option value="CIT 9% (Mały podatnik)">CIT 9% (Mały podatnik)</option>
+                    <option value="CIT Estoński (0% do wypłaty)">CIT Estoński</option>
+                  ` : `
+                    <option value="Ryczałt 12%">Ryczałt 12%</option>
+                    <option value="Podatek liniowy 19%">Liniowy 19%</option>
+                    <option value="Skala 12% / 32%">Skala 12% / 32%</option>
+                  `}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Rejestracja VAT-R</label>
+                <select onchange="state.wizard.vatActive=(this.value==='true')" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-800 bg-white outline-none">
+                  <option value="true">Czynny VAT + KSeF</option>
+                  <option value="false">Zwolniony (do 200 tys.)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-1.5">
+              <button onclick="openRegistrationWizard(1)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-[12px] font-semibold text-slate-700">Wstecz</button>
+              <button onclick="openRegistrationWizard(3)" class="flex-1 py-2.5 rounded-xl bg-[#0f172a] text-white text-[12.5px] font-bold hover:brightness-110 transition">
+                ${isSpZoo ? 'Dalej: Płatność 375 PLN →' : 'Dalej: Podpis Profilem Zaufanym →'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step === 3) {
+        content = `
+          <div class="space-y-3">
+            <div class="text-[11px] font-bold uppercase text-slate-500">
+              Krok 3 z 3 • ${isSpZoo ? 'Płatność opłat KRS i podpis' : 'Podsumowanie i Podpis Zaufany'}
+            </div>
+            ${isSpZoo ? `
+              <div class="bg-[#0f172a] text-white rounded-2xl p-3.5 border border-amber-400/50 space-y-1.5 text-[11px]">
+                <div class="flex justify-between text-emerald-300 font-bold"><span>Notariusz (umowa cyfrowa S24):</span><span>0,00 PLN (Zaoszczędzono ~550 zł)</span></div>
+                <div class="flex justify-between text-slate-300"><span>Wpis do KRS + MSiG + PCC:</span><span class="font-mono">375,00 PLN</span></div>
+                <div class="flex justify-between pt-2 border-t border-white/15 text-[14.5px] font-black">
+                  <span class="text-amber-300">Kwota do zapłaty:</span>
+                  <span>375,00 PLN</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-bold text-slate-600 mb-1.5">Metoda płatności (e-Płatności Ministerstwa Sprawiedliwości)</label>
+                <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                  <button onclick="state.wizard.paymentMethod='BLIK'; openRegistrationWizard(3);" class="py-2 rounded-xl border ${state.wizard.paymentMethod==='BLIK' ? 'border-[#DC143C] bg-red-50 text-[#DC143C]' : 'border-slate-200 text-slate-700'}">BLIK</button>
+                  <button onclick="state.wizard.paymentMethod='P24'; openRegistrationWizard(3);" class="py-2 rounded-xl border ${state.wizard.paymentMethod==='P24' ? 'border-blue-800 bg-blue-50 text-blue-900' : 'border-slate-200 text-slate-700'}">Przelewy24</button>
+                  <button onclick="state.wizard.paymentMethod='CARD'; openRegistrationWizard(3);" class="py-2 rounded-xl border ${state.wizard.paymentMethod==='CARD' ? 'border-blue-800 bg-blue-50 text-blue-900' : 'border-slate-200 text-slate-700'}">Karta</button>
+                </div>
+              </div>
+              ${state.wizard.paymentMethod === 'BLIK' ? `
+                <div class="bg-slate-100 rounded-2xl p-3 text-center">
+                  <div class="text-[10.5px] font-semibold text-slate-500 mb-1">Wpisz 6-cyfrowy kod BLIK</div>
+                  <input type="text" maxlength="6" value="${state.wizard.blikCode}" oninput="state.wizard.blikCode=this.value" class="w-40 text-center text-[20px] font-mono font-black tracking-[0.25em] bg-white border border-slate-300 rounded-xl py-1 text-slate-900 outline-none focus:border-[#DC143C]"/>
+                </div>
+              ` : `
+                <div class="bg-slate-100 rounded-2xl p-3 text-[11px] font-semibold text-slate-700 flex justify-between">
+                  <span>Natychmiastowa płatność online</span>
+                  <span class="text-emerald-700">● Gotowe</span>
+                </div>
+              `}
+            ` : `
+              <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5 text-[11.5px]">
+                <div class="flex justify-between"><span class="text-slate-500">Firma:</span><span class="font-extrabold text-slate-900">${formattedName}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Rejestr:</span><span class="font-bold text-emerald-700">CEIDG (0,00 PLN)</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Podatek:</span><span class="font-bold text-slate-800">${state.wizard.taxForm}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">ZUS:</span><span class="font-bold text-blue-800">Ulga na start (6 mies. 0 zł)</span></div>
+              </div>
+            `}
+            <div class="flex gap-2 pt-1">
+              <button onclick="openRegistrationWizard(2)" class="px-4 py-3 rounded-xl border border-slate-200 text-[12px] font-semibold text-slate-700">Wstecz</button>
+              <button onclick="executeRegistrationAndPayment(${isSpZoo})" class="flex-1 py-3 rounded-xl bg-[#DC143C] text-white text-[12px] font-extrabold shadow-sm hover:bg-rose-700 transition">
+                ${isSpZoo ? 'Zapłać 375,00 PLN i podpisz' : 'Podpisz Profilem Zaufanym'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      showModal(`
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded bg-white border border-slate-200 flex items-center justify-center p-0.5">${getPolishCoatOfArmsSvg('w-5 h-5')}</div>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block leading-none">eBusiness • 0 zł u notariusza</span>
+              <h3 class="text-[15px] font-extrabold text-slate-900 leading-tight mt-0.5">Załóż firmę online</h3>
+            </div>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="p-4 overflow-y-auto">
+          <div class="flex items-center gap-2 mb-3.5">
+            <div class="flex-1 h-1.5 rounded-full bg-[#0f172a]"></div>
+            <div class="flex-1 h-1.5 rounded-full ${step >= 2 ? 'bg-[#0f172a]' : 'bg-slate-200'}"></div>
+            <div class="flex-1 h-1.5 rounded-full ${step >= 3 ? 'bg-[#0f172a]' : 'bg-slate-200'}"></div>
+          </div>
+          ${content}
+        </div>
+      `);
+    }
+
+    function executeRegistrationAndPayment(isSpZoo) {
+      showModal(`
+        <div class="p-8 text-center space-y-4">
+          <div class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-[#DC143C] animate-spin mx-auto"></div>
+          <div>
+            <h3 class="text-[15px] font-extrabold text-slate-900">
+              ${isSpZoo ? 'Autoryzacja płatności 375,00 PLN (BLIK)...' : 'Wysyłanie wniosku CEIDG-1...'}
+            </h3>
+            <p class="text-[11.5px] text-slate-500 mt-1">Podpisywanie Profilem Zaufanym mObywatel i nadawanie NIP...</p>
+          </div>
+        </div>
+      `);
+      setTimeout(() => finalizeCompanyCreation(isSpZoo), 1150);
+    }
+
+    function finalizeCompanyCreation(isSpZoo) {
+      const p = getPersona();
+      const newNip = '525-' + Math.floor(100 + Math.random() * 899) + '-' + Math.floor(10 + Math.random() * 89) + '-' + Math.floor(10 + Math.random() * 89);
+      const cleanNip = newNip.replace(/-/g, '');
+      const newRegon = '528' + Math.floor(100000 + Math.random() * 899999);
+      const newKrs = isSpZoo ? '000112' + Math.floor(1000 + Math.random() * 8999) : null;
+
+      const finalName = isSpZoo
+        ? (state.wizard.companyName.toUpperCase().includes('SP. Z O.O.') ? state.wizard.companyName.toUpperCase() : `${state.wizard.companyName.toUpperCase()} SP. Z O.O.`)
+        : state.wizard.companyName.toUpperCase();
+
+      p.hasCompany = true;
+      p.company = {
+        name: finalName,
+        legalType: isSpZoo ? 'SPZOO' : 'JDG',
+        formLabel: isSpZoo ? 'Spółka z ograniczoną odpowiedzialnością (KRS)' : 'Jednoosobowa działalność gospodarcza (CEIDG)',
+        nip: newNip,
+        regon: newRegon,
+        krs: newKrs,
+        pkd: state.wizard.pkd,
+        taxForm: `${state.wizard.taxForm} • ${state.wizard.vatActive ? 'VAT czynny (JPK_V7M)' : 'Zwolniony z VAT'}`,
+        mikrorachunek: `44 1010 0071 2221 ${cleanNip}00`,
+        status: isSpZoo ? 'Aktywna (KRS)' : 'Aktywna (CEIDG)'
+      };
+
+      p.incomingInvoices = [
+        {
+          id: 'FV/2026/11/901',
+          ksefRef: `${cleanNip}-20261130-44102A-1B`,
+          vendor: 'inFakt Księgowość + KSeF',
+          vendorNip: '945-212-16-81',
+          desc: isSpZoo ? 'Pełna księgowość Sp. z o.o. (pakiet startowy)' : 'Księgowość JDG + integracja KSeF',
+          netto: isSpZoo ? '650,00 zł' : '199,00 zł',
+          vat: isSpZoo ? '149,50 zł' : '45,77 zł',
+          brutto: isSpZoo ? '799,50 zł' : '244,77 zł',
+          due: '10.12.2026',
+          urgent: false,
+          paid: false
+        },
+        {
+          id: 'FV/2026/11/904',
+          ksefRef: `${cleanNip}-20261130-88219C-4D`,
+          vendor: 'Orange Polska S.A.',
+          vendorNip: '526-025-09-95',
+          desc: 'Pakiet Firmowy Światłowód + eSIM',
+          netto: '120,00 zł',
+          vat: '27,60 zł',
+          brutto: '147,60 zł',
+          due: '07.12.2026',
+          urgent: true,
+          paid: false
+        }
+      ];
+
+      p.outgoingInvoices = [
+        {
+          number: 'FV/KSeF/11/2026/01',
+          client: 'Przykładowy Kontrahent B2B Sp. z o.o.',
+          clientNip: '526-104-05-67',
+          desc: 'Pierwsza usługa po rejestracji firmy',
+          brutto: '3 690,00 zł',
+          ksefUpo: `${cleanNip}-20261130-10001Z-9X`,
+          status: 'Gotowa w KSeF ✓'
+        }
+      ];
+
+      p.taxes = [
+        {
+          id: 'ZUS',
+          title: isSpZoo ? 'ZUS Spółki (Pracownicy / Zarząd)' : 'ZUS — Ulga na start (Składka zdrowotna)',
+          deadline: isSpZoo ? 'Do 15. dnia miesiąca' : 'Do 20. dnia miesiąca',
+          lawRule: isSpZoo
+            ? 'Spółka z o.o. opłaca składki ZUS do 15. dnia następnego miesiąca na rachunek składkowy ZUS.'
+            : 'Przez pierwsze 6 miesięcy opłacasz tylko składkę zdrowotną do 20. dnia kolejnego miesiąca.',
+          amount: isSpZoo ? '1 420,00 zł' : '419,94 zł',
+          paid: false
+        },
+        {
+          id: isSpZoo ? 'CIT' : 'PIT',
+          title: isSpZoo ? 'Zaliczka na podatek CIT 9%' : `Zaliczka PIT (${state.wizard.taxForm})`,
+          deadline: 'Do 20. dnia miesiąca',
+          lawRule: 'Wpłata na indywidualny Mikrorachunek Podatkowy w Urzędzie Skarbowym do 20. dnia kolejnego miesiąca.',
+          amount: '0,00 zł (Start)',
+          paid: true
+        },
+        {
+          id: 'VAT',
+          title: 'Podatek VAT (JPK_V7M + Split Payment)',
+          deadline: 'Do 25. dnia miesiąca',
+          lawRule: 'Rozliczenie VAT do 25. dnia miesiąca. Faktury B2B powyżej 15 000 zł brutto wymagają mechanizmu Split Payment (MPP).',
+          amount: '0,00 zł (Start)',
+          paid: true
+        }
+      ];
+
+      updateAlertBanner();
+
+      showModal(`
+        <div class="p-4 text-center space-y-3 overflow-y-auto">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-black">✓</div>
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9.5px] font-extrabold">
+              ${isSpZoo ? 'Opłacono 375,00 PLN • Zaoszczędzono ~550 PLN na notariuszu' : 'Zarejestrowano w CEIDG (0,00 PLN)'}
+            </span>
+            <h3 class="text-[16px] font-extrabold text-slate-900 mt-1">Firma zarejestrowana pomyślnie!</h3>
+            <p class="text-[11px] text-slate-600 mt-0.5">
+              Podmiot <strong>${finalName}</strong> został wpisany do rejestru państwowego i aktywowany w KSeF.
+            </p>
+          </div>
+          <div class="bg-[#0f172a] text-white rounded-2xl p-3 text-left space-y-1.5 border border-amber-400/50 text-[11px]">
+            <div class="flex justify-between"><span class="text-slate-400">Nadany NIP:</span><span class="font-mono font-bold text-amber-300">${newNip}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Nadany REGON:</span><span class="font-mono font-bold">${newRegon}</span></div>
+            ${isSpZoo ? `<div class="flex justify-between"><span class="text-slate-400">Numer KRS:</span><span class="font-mono font-bold text-emerald-300">${newKrs}</span></div>` : ''}
+            <div class="flex justify-between"><span class="text-slate-400">Status:</span><span class="text-emerald-400 font-bold">● AKTYWNA</span></div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 text-left border border-slate-200 space-y-1 text-[10.5px]">
+            <div class="font-extrabold text-slate-900">🇵🇱 Zasady płatności i kapitału wg prawa polskiego:</div>
+            ${isSpZoo ? '<div class="text-slate-600">• <strong>Kapitał 5 000 zł:</strong> wpłać po otwarciu konta firmowego (środki do dyspozycji spółki).</div>' : ''}
+            <div class="text-slate-600">• <strong>ZUS:</strong> płatność do <strong>${isSpZoo ? '15.' : '20.'}</strong> dnia miesiąca na rachunek ZUS.</div>
+            <div class="text-slate-600">• <strong>${isSpZoo ? 'CIT (9%)' : 'PIT'}:</strong> zaliczka do <strong>20.</strong> dnia miesiąca na Mikrorachunek US.</div>
+            <div class="text-slate-600">• <strong>VAT (JPK_V7M) i KSeF:</strong> do <strong>25.</strong> dnia miesiąca + e-faktury XML.</div>
+          </div>
+          <button onclick="closeModal(); state.mbiznesTab='invoices'; openMbiznes();" class="w-full py-3 rounded-xl bg-[#0f172a] text-amber-300 text-[12px] font-extrabold hover:brightness-110 transition">
+            Przejdź do panelu firmy i faktur KSeF →
+          </button>
+        </div>
+      `);
+    }
+
+    // ==================== INVOICE & TAX PAYMENT HANDLERS ====================
+    function openInvoiceBlikModal(idx) {
+      const p = getPersona();
+      const inv = p.incomingInvoices[idx];
+      showModal(`
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-[#DC143C] text-white rounded text-[11px] font-black">blik</span>
+            <h3 class="text-[15px] font-extrabold text-slate-900">Szybka płatność KSeF</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-center">
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+            <div class="text-[11px] text-slate-500">${inv.vendor} • ${inv.id}</div>
+            <div class="text-[22px] font-black text-slate-900 mt-0.5">${inv.brutto}</div>
+            <div class="text-[9.5px] font-mono text-slate-400 mt-0.5">KSeF: ${inv.ksefRef}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-1">Wpisz 6-cyfrowy kod BLIK</div>
+            <input type="text" maxlength="6" value="519304" class="w-40 text-center text-[20px] font-mono font-black tracking-[0.25em] bg-white border border-slate-300 rounded-xl py-1.5 text-slate-900 outline-none focus:border-[#DC143C]"/>
+          </div>
+          <button onclick="payIncomingInvoice(${idx}, 'BLIK'); closeModal();" class="w-full py-3 rounded-xl bg-[#DC143C] text-white text-[13px] font-extrabold hover:bg-rose-700 transition">
+            Zatwierdź i zapłać ${inv.brutto}
+          </button>
+        </div>
+      `);
+    }
+
+    function payIncomingInvoice(idx, method) {
+      const p = getPersona();
+      p.incomingInvoices[idx].paid = true;
+      updateAlertBanner();
+      renderMbiznesView();
+      showToast(`✓ Opłacono fakturę (${method}): ${p.incomingInvoices[idx].brutto}`);
+    }
+
+    function payStatutoryTax(idx) {
+      const p = getPersona();
+      p.taxes[idx].paid = true;
+      renderMbiznesView();
+      showToast(`✓ Opłacono ${p.taxes[idx].id} (${p.taxes[idx].amount}) na Mikrorachunek`);
+    }
+
+    function lookupGusClient() {
+      const clients = [
+        { nip: '525-267-47-98', name: 'Allegro.pl Sp. z o.o.' },
+        { nip: '679-308-76-24', name: 'InPost Paczkomaty Sp. z o.o.' },
+        { nip: '526-025-09-95', name: 'Orange Polska S.A.' }
+      ];
+      const pick = clients[Math.floor(Math.random() * clients.length)];
+      document.getElementById('new-inv-nip').value = pick.nip;
+      document.getElementById('new-inv-client').value = pick.name;
+      showToast(`✓ Pobrano dane z rejestru GUS: ${pick.name}`);
+    }
+
+    function recalcNewInvoiceBrutto() {
+      const netto = parseFloat(document.getElementById('new-inv-netto')?.value || '0');
+      const vatRate = parseFloat(document.getElementById('new-inv-vat')?.value || '0.23');
+      const brutto = netto * (1 + vatRate);
+      const formatted = brutto.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      const el = document.getElementById('new-inv-brutto-preview');
+      if (el) el.textContent = formatted;
+    }
+
+    function submitNewKsefInvoice() {
+      const p = getPersona();
+      const client = document.getElementById('new-inv-client').value || 'Kontrahent B2B';
+      const nip = document.getElementById('new-inv-nip').value || '525-000-00-00';
+      const desc = document.getElementById('new-inv-desc').value || 'Usługa';
+      const brutto = document.getElementById('new-inv-brutto-preview').textContent;
+      const cleanNip = p.company.nip.replace(/-/g, '');
+      const upo = `${cleanNip}-20261130-${Math.floor(100000 + Math.random() * 899999)}-FA`;
+
+      p.outgoingInvoices.unshift({
+        number: `FV/KSeF/11/2026/${p.outgoingInvoices.length + 10}`,
+        client,
+        clientNip: nip,
+        desc,
+        brutto,
+        ksefUpo: upo,
+        status: 'Wysłana do KSeF ✓'
+      });
+
+      state.mbiznesTab = 'invoices';
+      state.invoiceFilter = 'outgoing';
+      renderMbiznesView();
+      showToast(`✓ e-Faktura (${brutto}) przyjęta w KSeF! UPO wygenerowane.`);
+    }
+
+    // ==================== DARK QR SCANNER & SHOW MY SIGN ====================
+    let activeMediaStream = null;
+    let signTimerInterval = null;
+    let signSecondsLeft = 179;
+    let currentSignScope = 'personal';
+
+    function openQrModal() {
+      openConfirmDetails('scanner');
+    }
+
+    function openConfirmDetails(initialMode = 'scanner') {
+      closeDocumentsDropdown();
+      const view = document.getElementById('view-confirm-details');
+      view.classList.remove('hidden');
+      const qrEmblem = document.getElementById('sign-qr-emblem');
+      if (qrEmblem) qrEmblem.innerHTML = getPolishCoatOfArmsSvg('w-7 h-7');
+      switchConfirmMode(initialMode);
+    }
+
+    function closeConfirmDetails() {
+      stopWebcamStream();
+      clearInterval(signTimerInterval);
+      document.getElementById('view-confirm-details').classList.add('hidden');
+    }
+
+    function switchConfirmMode(mode) {
+      const scannerEl = document.getElementById('confirm-scanner-mode');
+      const signEl = document.getElementById('confirm-sign-mode');
+      if (mode === 'scanner') {
+        signEl.classList.add('hidden');
+        scannerEl.classList.remove('hidden');
+        clearInterval(signTimerInterval);
+        startWebcamStream();
+      } else {
+        stopWebcamStream();
+        scannerEl.classList.add('hidden');
+        signEl.classList.remove('hidden');
+        renderSignCredentialDetails();
+        startSignCountdown();
+      }
+    }
+
+    async function startWebcamStream() {
+      const videoEl = document.getElementById('qr-webcam-video');
+      const fallbackEl = document.getElementById('qr-simulated-viewfinder');
+      const statusPill = document.getElementById('camera-status-pill');
+      statusPill.textContent = 'Uruchamianie kamery...';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusPill.textContent = 'Tryb symulacji skanowania gotowy';
+        return;
+      }
+
+      try {
+        activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        videoEl.srcObject = activeMediaStream;
+        videoEl.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+        statusPill.textContent = 'Kamera aktywna — zeskanuj znak mObywatel';
+      } catch (err) {
+        videoEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+        statusPill.textContent = 'Dotknij okrąg, aby zasymulować skan';
+      }
+    }
+
+    function stopWebcamStream() {
+      if (activeMediaStream) {
+        activeMediaStream.getTracks().forEach(track => track.stop());
+        activeMediaStream = null;
+      }
+      const videoEl = document.getElementById('qr-webcam-video');
+      if (videoEl) { videoEl.srcObject = null; videoEl.classList.add('hidden'); }
+      const fallbackEl = document.getElementById('qr-simulated-viewfinder');
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+    }
+
+    function setSignScope(scope) {
+      currentSignScope = scope;
+      const btnPersonal = document.getElementById('sign-scope-personal');
+      const btnBusiness = document.getElementById('sign-scope-business');
+      if (scope === 'personal') {
+        btnPersonal.className = 'py-1.5 rounded-lg bg-white text-slate-950 transition';
+        btnBusiness.className = 'py-1.5 rounded-lg text-white/75 hover:text-white transition';
+      } else {
+        btnBusiness.className = 'py-1.5 rounded-lg bg-amber-400 text-slate-950 transition';
+        btnPersonal.className = 'py-1.5 rounded-lg text-white/75 hover:text-white transition';
+      }
+      renderSignCredentialDetails();
+    }
+
+    function renderSignCredentialDetails() {
+      const p = getPersona();
+      const badgeEl = document.getElementById('sign-card-badge');
+      const summaryEl = document.getElementById('sign-credential-summary');
+      const codeEl = document.getElementById('sign-6digit-code');
+      codeEl.textContent = `${Math.floor(100 + Math.random() * 899)} ${Math.floor(100 + Math.random() * 899)}`;
+
+      if (currentSignScope === 'business' && p.hasCompany) {
+        badgeEl.textContent = 'mBiznes • Biała Lista VAT';
+        badgeEl.className = 'px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[9.5px] font-extrabold';
+        summaryEl.innerHTML = `
+          <div class="font-extrabold text-slate-900">${p.company.name}</div>
+          <div class="font-mono text-[10.5px] text-slate-700">NIP: ${p.company.nip} • REGON: ${p.company.regon}</div>
+          <div class="text-[9.5px] text-emerald-700 font-bold mt-0.5">● Status: ${p.company.status} (KSeF Ready)</div>
+        `;
+      } else if (currentSignScope === 'business' && !p.hasCompany) {
+        badgeEl.textContent = 'mBiznes • Brak firmy';
+        badgeEl.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[9.5px] font-extrabold';
+        summaryEl.innerHTML = `
+          <div class="font-bold text-slate-800">${p.firstName} ${p.lastName} — Brak aktywnej firmy</div>
+          <button onclick="closeConfirmDetails(); openRegistrationWizard(1);" class="mt-1 text-[10.5px] font-extrabold text-[#DC143C] underline">Załóż Sp. z o.o. (0 zł notariusz) lub JDG →</button>
+        `;
+      } else {
+        badgeEl.textContent = 'mDowód • Certyfikat RP';
+        badgeEl.className = 'px-2 py-0.5 rounded bg-red-50 text-[#DC143C] text-[9.5px] font-extrabold';
+        summaryEl.innerHTML = `
+          <div class="font-extrabold text-slate-900">${p.firstName} ${p.lastName}</div>
+          <div class="font-mono text-[10.5px] text-slate-600">PESEL: ${p.pesel} • ${p.idSeries}</div>
+        `;
+      }
+    }
+
+    function startSignCountdown() {
+      clearInterval(signTimerInterval);
+      signSecondsLeft = 179;
+      const el = document.getElementById('sign-countdown');
+      signTimerInterval = setInterval(() => {
+        signSecondsLeft = signSecondsLeft > 0 ? signSecondsLeft - 1 : 179;
+        const m = String(Math.floor(signSecondsLeft / 60)).padStart(2, '0');
+        const s = String(signSecondsLeft % 60).padStart(2, '0');
+        if (el) el.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function simulateQrScanSuccess() {
+      const p = getPersona();
+      closeConfirmDetails();
+      showModal(`
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h3 class="text-[15px] font-extrabold text-slate-900">Znak mObywatel zweryfikowany</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-[11.5px]">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-emerald-900">
+            <div class="font-extrabold text-[12.5px]">✓ Połączenie kryptograficzne potwierdzone</div>
+            <div class="text-[11px] mt-0.5">Kontrahent: <strong>INPOST PACZKOMATY SP. Z O.O.</strong> (NIP: 679-308-76-24 • Czynny podatnik VAT)</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-1">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Twoje dane gotowe do przekazania:</div>
+            <div class="flex justify-between"><span class="text-slate-500">Tożsamość:</span><span class="font-bold text-slate-900">${p.firstName} ${p.lastName} (PESEL ${p.pesel})</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Podmiot gospodarczy:</span><span class="font-bold text-slate-900">${p.hasCompany ? `${p.company.name} (NIP ${p.company.nip})` : 'Osoba fizyczna (Brak firmy)'}</span></div>
+          </div>
+          <button onclick="closeModal(); showToast('✓ Dane przekazane bezpiecznie przez mObywatel');" class="w-full py-3 rounded-xl bg-[#0f172a] text-white text-[12.5px] font-extrabold hover:brightness-110 transition">Przekaż moje dane i zakończ →</button>
+        </div>
+      `);
+    }
+
+    // ==================== AI ASSISTANT COMMAND HANDLER ====================
+    function handleAiPrompt() {
+      const val = document.getElementById('ai-input').value;
+      handleAiCommand(val);
+    }
+
+    function handleAiCommand(raw) {
+      const cmd = (raw || '').toLowerCase().trim();
+      document.getElementById('ai-input').value = '';
+      const p = getPersona();
+
+      if (cmd.includes('sp. z o.o') || cmd.includes('spółk') || cmd.includes('krs') || cmd.includes('notariusz')) {
+        startWizardWithForm('SPZOO');
+      } else if (cmd.includes('jdg') || cmd.includes('załóż') || cmd.includes('firm')) {
+        startWizardWithForm('JDG');
+      } else if (cmd.includes('mdow') || cmd.includes('dowód') || cmd.includes('pesel')) {
+        openDocDetail('mdowod');
+      } else if (cmd.includes('qr') || cmd.includes('skan')) {
+        openQrModal();
+      } else if (cmd.includes('sklep') || cmd.includes('commerce') || cmd.includes('checkout')) {
+        if (!p.hasCompany) {
+          showToast('Zarejestruj firmę, aby uruchomić E-Commerce KSeF');
+          openRegistrationWizard(1);
+        } else {
+          state.mbiznesTab = 'ecommerce';
+          openMbiznes();
+        }
+      } else if (cmd.includes('wystaw')) {
+        if (!p.hasCompany) {
+          showToast('Najpierw zarejestruj firmę, aby wystawiać faktury KSeF');
+          openRegistrationWizard(1);
+        } else {
+          state.mbiznesTab = 'create';
+          openMbiznes();
+        }
+      } else if (cmd.includes('faktur') || cmd.includes('ksef') || cmd.includes('zapłać')) {
+        if (!p.hasCompany) {
+          showToast('Brak firmy — otwieram rejestrację mBiznes (0 zł u notariusza)');
+          openRegistrationWizard(1);
+        } else {
+          state.mbiznesTab = 'invoices';
+          openMbiznes();
+        }
+      } else if (cmd.includes('podat') || cmd.includes('zus') || cmd.includes('vat')) {
+        if (!p.hasCompany) {
+          openRegistrationWizard(1);
+        } else {
+          state.mbiznesTab = 'taxes';
+          openMbiznes();
+        }
+      } else {
+        openMbiznes();
+      }
+    }
+
+    function triggerVoicePrompt() {
+      const p = getPersona();
+      const sampleCmd = p.hasCompany ? 'Pokaż faktury KSeF' : 'Załóż Sp. z o.o.';
+      document.getElementById('ai-input').value = sampleCmd;
+      showToast(`Rozpoznano mowę: „${sampleCmd}”`);
+      setTimeout(() => handleAiCommand(sampleCmd), 650);
+    }
+
+    // ==================== MODAL & TOAST HELPERS ====================
+    function showModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const card = document.getElementById('modal-card');
+      card.innerHTML = html;
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    // ==================== LIVE CLOCK & INIT ====================
+    function updateLiveClocks() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('status-clock').textContent = `${hh}:${mm}`;
+      document.querySelectorAll('.live-timestamp').forEach(el => {
+        el.textContent = `Czas: ${hh}:${mm}:${ss} 30.11.2026`;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const headerEmblem = document.getElementById('header-polish-emblem');
+      if (headerEmblem) headerEmblem.innerHTML = getPolishCoatOfArmsSvg('w-6 h-6');
+      updateLiveClocks();
+      setInterval(updateLiveClocks, 1000);
+      renderDocumentsHome();
+      updateAlertBanner();
+    });
+  </script>
+</body>
+</html>
